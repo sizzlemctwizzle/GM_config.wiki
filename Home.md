@@ -10,7 +10,7 @@ There are two ways to include GM_config in a script:
 // @name               Script Name
 // @namespace          Script Namespace
 // @include            http://www.example.com/
-// @require            http://github.com/sizzlemctwizzle/GM_config/raw/master/gm_config.js
+// @require            https://raw.github.com/sizzlemctwizzle/GM_config/master/gm_config.js
 // ==/UserScript==
 ```
 You may want to point your @require at the [latest commit](https://raw.github.com/sizzlemctwizzle/GM_config/050978c9d41245b135404a3692ac42418a09be24/gm_config.js) because, as one of my users can attest, sometimes my half-ass changes can unintentionally break something.
