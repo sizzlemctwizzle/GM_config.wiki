@@ -1,0 +1,106 @@
+## About Fields
+Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header. All fields have default values that will be used if you don't include a default property with your field definition. If you list the "label" property first in the field definition, it will appear to the left of the field, otherwise it will appear to the right.
+
+## text, int, float
+Each of these field types (text, int, float) use a simple input element with a type of "text". The difference is that GM_config enforces that "int" and "float" fields actually conform to those datatypes, and prevents the user from entering invalid data. Both "int" and "float" types can be prefixed with "unsigned" to ensure the value entered is non-negative.
+### text
+The default value for the "text" field type is an empty string.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'Name':
+	{
+		'label': 'Name', // Appears next to field
+		'type': 'text', // Makes this setting a text input
+                'size': 100, // Limit length of input (default is 25)
+		'default': 'Joe Simmons' // Default value if user doesn't change it
+	}
+});
+```
+### int
+The default value for the "int" field type is zero.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'Age':
+	{
+		'label': 'Age', // Appears next to field
+		'type': 'int', // Makes this setting a text input
+                'min': 13, // Optional lower range limit
+                'max': 122, // Optional upper range limit
+		'default': 20 // Default value if user doesn't change it
+	}
+});
+```
+### float
+The default value for the "float" field type is zero.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'Income':
+	{
+		'label': 'Income', // Appears next to field
+		'type': 'unsigned float', // Makes this setting a text input
+		'default': 0 // Default value if user doesn't change it
+	}
+});
+```
+
+## checkbox
+This type of field is stored as a boolean value and is displayed as a input element with a type of "checkbox". The default is false.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'status':
+	{
+		'label': 'Married', // Appears next to field
+		'type': 'checkbox', // Makes this setting a checkbox input
+		'default': false // Default value if user doesn't change it
+	}
+});
+```
+
+## select
+This type of field is stored as a string and displayed using a dropdown box (a select element with child option elements). The default value is the first option provided in the field definition.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'work':
+	{
+		'label': 'Job', // Appears next to field
+		'type': 'select', // Makes this setting a dropdown
+                'options': ['Carpenter', 'Truck Driver', 'Porn Star'], // Possible choices
+		'default': 'Truck Driver' // Default value if user doesn't change it
+	}
+});
+```
+
+## radio
+This type of field is stored as a string and displayed using a series of radio elements. The default value is the first option provided in the field definition.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'gender':
+	{
+		'label': 'Gender', // Appears above the radio elements
+		'type': 'radio', // Makes this setting a series of radio elements
+                'options': ['Male', 'Female'], // Possible choices
+		'default': 'Male' // Default value if user doesn't change it
+	}
+});
+```
+Using the above code, the "Male" and "Female" labels will appear to the right of the radio elements. If you want them to appear to the left, you must provide the options property first:
+``` js
+...
+	'gender':
+	{
+                'options': ['Male', 'Female'], // Possible choices
+		'label': 'Gender', // Appears above the radio elements
+                ...
+```
