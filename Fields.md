@@ -1,5 +1,5 @@
 ## About Fields
-Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header. All fields have default values that will be used if you don't include a default property with your field definition. If you list the "label" property first in the field definition, it will appear to the left of the field, otherwise it will appear to the right.
+Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header. All fields have default values that will be used if you don't include a default property with your field definition. If you list the "label" property first in the field definition, it will appear to the left of the field, otherwise it will appear to the right. All fields can also have a "title" property that will show the text as a tooltip when hovering over the field.
 
 ## text, int, float
 Each of these field types (text, int, float) use an input element with a type of "text". The difference is that GM_config enforces that "int" and "float" fields actually conform to those datatypes, and prevents the user from entering invalid data. Both "int" and "float" types can be prefixed with "unsigned" to ensure the value entered is non-negative.
@@ -13,6 +13,7 @@ GM_config.init(
 	{
 		'label': 'Name', // Appears next to field
 		'type': 'text', // Makes this setting a text input
+                'title': 'Give us your name!', // Add a tooltip (hover over text)
                 'size': 100, // Limit length of input (default is 25)
 		'default': 'Joe Simmons' // Default value if user doesn't change it
 	}
