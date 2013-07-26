@@ -26,6 +26,7 @@ The basic concept of GM_config revolves around the concept of [["fields"|Fields]
 {
     'label': 'Name', // Appears next to field
     'type': 'text', // Makes this setting a text field
+    'title': 'Give us your name!', // Add a tooltip (hover over text)
     'default': 'Joe Simmons' // Default value if user doesn't change it
 }
 ```
