@@ -40,7 +40,7 @@ var gmc = new GM_configStruct(
 ```
 Additionally, since the "open" callback is probably the most useful event, any function you pass to init() will be called on the "open" event.
 
-All callback functions will be stored as a property of the GM_config object with the first letter capitalized and preceded by "on" (i.e. the "open" callback is stored as GM_config.onOpen).
+All callback functions will be stored as a property of the GM_config object with the first letter capitalized and preceded by "on" (i.e. the "open" callback is stored as GM_config.onOpen). The code literally works like this, so if you want to add your own custom callbacks, have at it.
 
 ## onInit()
 This function will be called once GM_config has been completely initialized. Although, the configuration panel is not open yet, all values have been set. If you want to do some kind of serious modification of GM_config internals (adding a new type of field, for instance), this is probably the best time to do it.
