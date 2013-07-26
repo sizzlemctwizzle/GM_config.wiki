@@ -11,6 +11,8 @@ There are two ways to include GM_config in a script:
 // @namespace          Script Namespace
 // @include            http://www.example.com/
 // @require            https://raw.github.com/sizzlemctwizzle/GM_config/master/gm_config.js
+// @grant              GM_getValue
+// @grant              GM_setValue
 // ==/UserScript==
 ```
 You may want to point your @require at the [latest commit](https://github.com/sizzlemctwizzle/GM_config/blob/HEAD/gm_config.js)(use the "Raw" button) because, as one of my users can attest, sometimes my half-ass changes can unintentionally break something.
