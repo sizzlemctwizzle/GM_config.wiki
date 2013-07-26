@@ -1,0 +1,2 @@
+## About Events
+In order to make it easier for others to add complex features, GM_config provides several events for which you can register callback functions. This page lists information about when these functions will be called, along with why they might be useful.
