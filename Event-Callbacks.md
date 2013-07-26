@@ -16,11 +16,11 @@ GM_config.init(
     },
     /* Callback functions object */
     {
-        init: function() {},
-        open: function() {},
-        save: function() {},
-        close: function() {},
-        reset: function() {}
+        init: function() { alert('onInit()'); },
+        open: function() { alert('onOpen()'); },
+        save: function() { alert('onSave()'); },
+        close: function() { alert('onClose()'); },
+        reset: function() { alert('onReset()'); }
     }
 );
 ```
@@ -30,11 +30,11 @@ var gmc = new GM_configStruct(
     ...
     /* Callback functions object */
     {
-        init: function() {},
-        open: function() {},
-        save: function() {},
-        close: function() {},
-        reset: function() {}
+        init: function() { alert('onInit()'); },
+        open: function() { alert('onOpen()'); },
+        save: function() { alert('onSave()'); },
+        close: function() { alert('onClose()'); },
+        reset: function() { alert('onReset()'); }
     }
 );
 ```
