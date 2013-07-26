@@ -2,7 +2,7 @@
 Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header. All fields have default values that will be used if you don't include a default property with your field definition. If you list the "label" property first in the field definition, it will appear to the left of the field, otherwise it will appear to the right.
 
 ## text, int, float
-Each of these field types (text, int, float) use a simple input element with a type of "text". The difference is that GM_config enforces that "int" and "float" fields actually conform to those datatypes, and prevents the user from entering invalid data. Both "int" and "float" types can be prefixed with "unsigned" to ensure the value entered is non-negative.
+Each of these field types (text, int, float) use an input element with a type of "text". The difference is that GM_config enforces that "int" and "float" fields actually conform to those datatypes, and prevents the user from entering invalid data. Both "int" and "float" types can be prefixed with "unsigned" to ensure the value entered is non-negative.
 ### text
 The default value for the "text" field type is an empty string.
 ``` js
@@ -50,7 +50,7 @@ GM_config.init(
 ```
 
 ## checkbox
-This type of field is stored as a boolean value and is displayed as a input element with a type of "checkbox". The default is false.
+This type of field is stored as a boolean value and is displayed as an input element with a type of "checkbox". The default is false.
 ``` js
 GM_config.init(
 /* Fields object */ 
@@ -103,4 +103,54 @@ Using the above code, the "Male" and "Female" labels will appear to the right of
                 'options': ['Male', 'Female'], // Possible choices
 		'label': 'Gender', // Appears above the radio elements
                 ...
+```
+
+## hidden
+This field is stored as a string, will not be seen by the user, and uses an input element with a type of "checkbox". The default value is an empty string. There is no label for this field.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'secret':
+	{
+		'type': 'hidden', // Makes this setting a hidden input
+		'value': 'Some hidden value' // Value stored
+	}
+});
+```
+
+## button
+This field is used to create a clickable button and uses an input element with a type of "button". There is no value stored for this field.
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'btn':
+	{
+		'label': 'Click me!', // Appears on the button
+		'type': 'button', // Makes this setting a button input
+                'size': 100, // Control the size of the button (default is 25)
+                'click': function() { // Function to call when button is clicked
+                    alert('Button clicked!');
+                }
+	}
+});
+```
+
+## Sections
+The GM_config panel can optionally be divided into sections. Simply add a "section" property to any field and it, and any fields following it, will be placed into a new section. Each section has a header, and for convenience, each section is put in a dedicated block element (some people have used this to make sections collapsible). The section property can take a one or a two element string array, in which the first string will be used as the heading and the second string will be used as a subheading. Single heading:
+``` js
+GM_config.init(
+/* Fields object */ 
+{
+	'Name':
+	{
+		'label': 'Name', // Appears next to field
+                'section': ['Personal Info About Yourself', 
+                           'We need this info to do stuff'], // Appears above the field
+		'type': 'text', // Makes this setting a text input
+                'size': 100, // Limit length of input (default is 25)
+		'default': 'Joe Simmons' // Default value if user doesn't change it
+	}
+});
 ```
