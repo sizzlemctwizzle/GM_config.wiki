@@ -100,7 +100,7 @@ GM_config.set('Name', 'SizzleMcTwizzle');
 However, although this sets the value of the field in memory, it won't save the value. You will need to call GM_config.save(). However, that function saves all field values, so if you're manually modifying several fields make sure to only call save() once.
 
 ## Using an element instead of an iframe
-It is possible to use a block HTML element for displaying the configuration panel rather than using the standard iframe. Simple pass the element to init():
+It is possible to use a block HTML element for displaying the configuration panel rather than using the standard iframe. Simply pass the element to init():
 ``` js
 var frame = document.createElement('div');
 document.body.appendChild(frame);
