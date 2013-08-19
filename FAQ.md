@@ -5,3 +5,14 @@ By design the style of GM_config is minimalistic. I'm the type of person who wor
 ### How do I change the style of the frame?
 
 Yes, the frame (or outermost element of the settings panel) has a style attribute you will likely want to fiddle with. You need to modify the frame once the settings panel has been fully created (or open), since this is when that attribute is set. In an [[onOpen|Event-Callbacks#onopendocument-window-frame]] [[callback function|Event-Callbacks#passing-to-init]] use `GM_config.frame.setAttribute('style', /* what ever you like */ '');`
+
+### How do I get the value of a field while the settings panel is open?
+Getting the value of a field in the settings panel is actually easy (by design):
+``` js
+// getting the saved value
+var savedValue = GM_config.get('fieldId');
+
+// getting the value in the settings panel
+var currentValue = GM_config.fields['fieldId'].toValue();
+```
+These values could possibly be different if the user has modified the value but not yet saved the settings. Remember that this will ONLY work when the setting panel IS OPEN, otherwise `toValue()` will return `null`.
