@@ -15,7 +15,7 @@ GM_config.init(
 		'type': 'text', // Makes this setting a text input
                 'title': 'Give us your name!', // Add a tooltip (hover over text)
                 'size': 100, // Limit length of input (default is 25)
-		'default': 'Joe Simmons' // Default value if user doesn't change it
+		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 	}
     }
 );
@@ -159,7 +159,7 @@ GM_config.init(
                            'We need this info to do stuff'], // Appears above the field
 		'type': 'text', // Makes this setting a text input
                 'size': 100, // Limit length of input (default is 25)
-		'default': 'Joe Simmons' // Default value if user doesn't change it
+		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 	}
     }
 );
