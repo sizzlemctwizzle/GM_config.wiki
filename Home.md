@@ -4,7 +4,7 @@ GM_config is a user script library that allows the user to edit certain saved va
 ## Including GM_config in your script
 There are two ways to include GM_config in a script:
 
-1. If you only intend your script to be used with Greasemonkey you can use [@require](http://wiki.greasespot.net/Metadata_Block#.40require)
+1. If you only intend your script to be used with Greasemonkey (or Scriptish/Tampermonkey/Violentmonkey) you can use [@require](http://wiki.greasespot.net/Metadata_Block#.40require)
 ``` js
 // ==UserScript==
 // @name               Script Name
