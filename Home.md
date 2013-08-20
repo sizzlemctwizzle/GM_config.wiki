@@ -27,7 +27,7 @@ The basic concept of GM_config revolves around the concept of [["fields"|Fields]
     'label': 'Name', // Appears next to field
     'type': 'text', // Makes this setting a text field
     'title': 'Give us your name!', // Add a tooltip (hover over text)
-    'default': 'Joe Simmons' // Default value if user doesn't change it
+    'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 }
 ```
 All I have to do is pass this JSON to the GM_config.init function:
@@ -39,7 +39,7 @@ GM_config.init(
 	{
 		'label': 'Name', // Appears next to field
 		'type': 'text', // Makes this setting a text field
-		'default': 'Joe Simmons' // Default value if user doesn't change it
+		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 	}
     }
 );
@@ -69,7 +69,7 @@ GM_config.init('Script Settings' // Panel Title,
 	{
 		'label': 'Name', // Appears next to field
 		'type': 'text', // Makes this setting a text field
-		'default': 'Joe Simmons' // Default value if user doesn't change it
+		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 	}
     }
 );
@@ -86,7 +86,7 @@ GM_config.init('Script Settings' // Panel Title,
 		'label': 'Name', // Appears next to field
                 'section': ['Personal Info About Yourself', 'We need this info to do stuff'],
 		'type': 'text', // Makes this setting a text field
-		'default': 'Joe Simmons' // Default value if user doesn't change it
+		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 	}
     },
     '#GM_config_section_0 { display: none !important; }' // CSS that will hide the section
@@ -111,7 +111,7 @@ GM_config.init(
 	{
 		'label': 'Name', // Appears next to field
 		'type': 'text', // Makes this setting a text field
-		'default': 'Joe Simmons' // Default value if user doesn't change it
+		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 	}
     },
     frame // Element used for the panel
@@ -131,7 +131,7 @@ gmc.init(
 	{
 		'label': 'Name', // Appears next to field
 		'type': 'text', // Makes this setting a text field
-		'default': 'Joe Simmons' // Default value if user doesn't change it
+		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 	}
     }
 );
