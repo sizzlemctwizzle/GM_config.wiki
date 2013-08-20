@@ -95,7 +95,7 @@ GM_config.init('Script Settings' // Panel Title,
 
 To make functional customization possible, GM_config provides many [[event callbacks|Event-Callbacks]]. Additionally, you can set the value of fields directly:
 ``` js
-GM_config.set('Name', 'SizzleMcTwizzle');
+GM_config.set('Name', 'Sizzle McTwizzle');
 ```
 However, although this sets the value of the field in memory, it won't save the value. You will need to call GM_config.save(). However, that function saves all field values, so if you're manually modifying several fields make sure to only call save() once.
 
