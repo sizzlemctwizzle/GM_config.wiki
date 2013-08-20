@@ -9,7 +9,7 @@ There are two ways to include GM_config in a script:
 // ==UserScript==
 // @name               Script Name
 // @namespace          Script Namespace
-// @include            http://www.example.com/
+// @include            http://userscripts.org/scripts/show/82984
 // @require            https://raw.github.com/sizzlemctwizzle/GM_config/master/gm_config.js
 // @grant              GM_getValue
 // @grant              GM_setValue
