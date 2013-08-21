@@ -164,3 +164,45 @@ GM_config.init(
     }
 );
 ```
+
+## Custom field types
+
+GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store you data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods (check the GM_configField constructor for details). Here is some sample code to get you started:
+``` js
+GM_config.init(
+{
+  'id': 'GM_config',
+  'fields': 
+  {
+    'customExample':
+    { // All of these properties will be accessible on this.settings
+      'type': 'exampleType',
+      'default': 'This is just text brought to you by a custom field type.'
+    }
+  },
+  'types':
+  {
+    'exampleType': {
+      'default': '', // default value for this type
+        toNode: function() {
+          // Store what ever relevant element you need for toValue()
+          this.node = this.create('div', {innerHTML: this.settings.value});
+
+          // toNode() is expected to return a DOM element
+          // this is the element that will be appended to the config panel
+          return this.node;
+        },
+        toValue: function() {
+          // toValue() is expect to return a string value
+          // this is the value that is stored for this field
+          // this value will also be stored on this.value
+          // this.node will be null if the config panel is closed
+          return this.node ? this.node.innerHTML || null;
+        },
+        reset: function() {
+          // reset() is expected to reset the field to its default
+          if (this.node) this.node.innerHTML = this.value;
+        }
+    }
+});
+```
