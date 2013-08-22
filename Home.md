@@ -143,6 +143,7 @@ var gmc = new GM_configStruct(
       'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
 });
+gmc.open();
 ```
 
 ## In conclusion
