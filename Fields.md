@@ -184,6 +184,45 @@ GM_config.init(
 });
 ```
 
+## Prevent a field's value from being saved
+
+You may want to achieve some type of advanced behavior using a combination of existing field types, rather than going the whole hog and creating your own [[custom type|Fields#custom-field-types]]. For example, you may want to have a text field were users can enter their own CSS (for some purpose) that needs to be validated before it can be saved. 
+
+To accomplish this you set the "save" property on the text field to ``false``. This means that this field is purely visual, but its value won't be saved if altered. You can then attach an [onchange event](http://www.w3schools.com/jsref/event_onchange.asp) listener to this field in the [[onOpen callback|Event-Callbacks#onopendocument-window-frame]] function. Your listener could then validate the field and if it's valid set a hidden field's value, which will be saved. Here is the code for this:
+``` js
+GM_config.init(
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'fields': // Fields object
+  {
+    'customCSS': 
+    {
+      'label': 'Enter CSS',
+      'type': 'text',
+      'save': false, // This field's value will NOT be saved
+      'default': ''
+    },
+    'validCSS': 
+    {
+      'type': 'hidden',
+      'default': '',
+    }
+  },
+  'events': 
+  {
+    'open': function(doc) { 
+      var customCSS = GM_config.fields['customCSS'].node;
+      var validCSS = GM_config.fields['validCSS'].node;
+      customCSS.value = validCSS.value;
+      customCSS.addEventListener('change', function () {
+        if(/\w+\s*\{\s*\w+\s*:\s*\w+[\s|\S]*\}/.test(customCSS.value))
+          validCSS.value = customCSS.value;
+      }, false);
+    }
+  }
+});
+```
+
 ## Custom field types
 
 GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store you data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods (check the GM_configField constructor for details). Here is some sample code to get you started:
