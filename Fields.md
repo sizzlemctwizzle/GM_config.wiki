@@ -186,34 +186,35 @@ GM_config.init(
     // This type displays a static link
     'link': {
       'default': '#', // default value for this type
-        toNode: function() {
-          var target = this.settings.target;
+      'toNode': function() {
+        var target = this.settings.target;
 
-          // Store what ever relevant element you need for toValue()
-          this.node = this.create('a', {textContent: this.settings.label,
-            href: this.settings.href, target: target || '_blank'});
+        // Store what ever relevant element you need for toValue()
+        this.node = this.create('a', {textContent: this.settings.label,
+          href: this.settings.href, target: target || '_blank'});
 
-          // This field type is static so it doesn't need to be saved
-          this.save = false;
+        // This field type is static so it doesn't need to be saved
+        this.save = false;
 
-          // toNode() is expected to return a DOM element
-          // this is the element that will be appended to the config panel
-          return this.node;
-        },
-        toValue: function() {
-          // toValue() is expect to return a string value
-          // this is the value that is stored for this field
-          // this value will also be stored on this.value
-          // this.node will be null if the config panel is closed
-          return this.node ? this.node.href || null;
-        },
-        reset: function() {
-          // reset() is expected to reset the field to its default
-          if (this.node) { 
-            this.node.textContent = 'Link';
-            this.node.href = this['default'];
-          }
+        // toNode() is expected to return a DOM element
+        // this is the element that will be appended to the config panel
+        return this.node;
+      },
+      'toValue': function() {
+        // toValue() is expect to return a string value
+        // this is the value that is stored for this field
+        // this value will also be stored on this.value
+        // this.node will be null if the config panel is closed
+        return this.node ? this.node.href || null;
+      },
+      'reset': function() {
+        // reset() is expected to reset the field to its default
+        if (this.node) { 
+          this.node.textContent = 'Link';
+          this.node.href = this['default'];
         }
+      }
     }
+  }
 });
 ```
