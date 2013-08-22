@@ -22,29 +22,31 @@ You may want to point your @require to the [latest commit](https://github.com/si
 ## Getting Started
 The basic concept of GM_config revolves around the concept of [["fields"|Fields]]. These are a collection of [JSON](http://en.wikipedia.org/wiki/Json) objects that you pass to GM_config to represent values, and the information about these values, that you want GM_config to store and allow the users of your script to edit through the graphical interface. For instance, say I want the user to be able to enter their name so we can give them a personalized greeting each time they run my script. The JSON of that field would look like this:
 ``` js
-'Name':
+'Name': // This is the id of the field
 {
-    'label': 'Name', // Appears next to field
-    'type': 'text', // Makes this setting a text field
-    'title': 'Give us your name!', // Add a tooltip (hover over text)
-    'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
+  'label': 'Name', // Appears next to field
+  'type': 'text', // Makes this setting a text field
+  'title': 'Give us your name!', // Add a tooltip (hover over text)
+  'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 }
 ```
 All I have to do is pass this JSON to the GM_config.init function:
 ``` js
 GM_config.init(
-    /* Fields object */ 
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'fields': // Fields object
+  {
+    'Name': // This is the id of the field
     {
-	'Name':
-	{
-		'label': 'Name', // Appears next to field
-		'type': 'text', // Makes this setting a text field
-		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
-	}
+      'label': 'Name', // Appears next to field
+      'type': 'text', // Makes this setting a text field
+      'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
-);
+  }
+});
 ```
-As you can see, all [[fields|Fields]] get passed as a collection in the [[fields|Fields]] object. You can set the label next to the [[field|Fields]] so your users know they should enter their name here. There is a "type" parameter that lets you specify to GM_config what type of data should go in this [[field|Fields]]. The [[field|Fields]] above is a simple text input, but GM_config offers many different data types (for a list of all see the [[Fields]] page. This call, as the name implies, initializes GM_config.
+As you can see, all [[fields|Fields]] get passed as a collection in the [[fields|Fields]] object. You can set the label next to the [[field|Fields]] so your users know they should enter their name here. There is a "type" parameter that lets you specify to GM_config what type of data should go in this [[field|Fields]]. The [[field|Fields]] above is a simple text input, but GM_config offers many different data types (for a list of all of the supported types see the [[Fields]] page. This call, as the name implies, initializes GM_config.
 
 ### Opening the configuration panel
 Once you have passed GM_config the information about all of your [[fields|Fields]] you can call the "open" method:
@@ -62,35 +64,40 @@ var username = GM_config.get('Name');
 ### Setting the title
 At the top of of the GUI window GM_config creates, there is a place where you can put some relevant title that lets the user know what this window does. You set this title at the same time you pass your fields to init:
 ``` js
-GM_config.init('Script Settings' // Panel Title,
-    /* Settings object */ 
+GM_config.init(
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'title': 'Script Settings', // Panel Title
+  'fields': // Fields object
+  {
+    'Name': // This is the id of the field
     {
-	'Name': // This would be accessed using GM_config.get('Name')
-	{
-		'label': 'Name', // Appears next to field
-		'type': 'text', // Makes this setting a text field
-		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
-	}
+      'label': 'Name', // Appears next to field
+      'type': 'text', // Makes this setting a text field
+      'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
-);
+  }
+});
 ```
 
 ## Customizing GM_config
 Finally, the GUI that GM_config creates is very bare bones. This is intentional since I wanted to leave it up to my users to style things to their liking. Inspect the source of the GUI and you will notice that almost everything has an class and/or unique id. To apply a custom style when the GUI is open, just pass your CSS as a string to the init method just like you did with the title above.
 ``` js
-GM_config.init('Script Settings' // Panel Title,
-    /* Settings object */ 
+GM_config.init(
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'title': 'Script Settings', // Panel Title
+  'fields': // Fields object
+  {
+    'Name': // This is the id of the field
     {
-	'Name': // This would be accessed using GM_config.get('Name')
-	{
-		'label': 'Name', // Appears next to field
-                'section': ['Personal Info About Yourself', 'We need this info to do stuff'],
-		'type': 'text', // Makes this setting a text field
-		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
-	}
-    },
-    '#GM_config_section_0 { display: none !important; }' // CSS that will hide the section
-);
+      'label': 'Name', // Appears next to field
+      'type': 'text', // Makes this setting a text field
+      'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
+    }
+  },
+  'css': '#GM_config_section_0 { display: none !important; }' // CSS that will hide the section
+});
 ```
 
 To make functional customization possible, GM_config provides many [[event callbacks|Event-Callbacks]]. Additionally, you can set the value of fields directly:
@@ -105,36 +112,37 @@ It is possible to use a block HTML element for displaying the configuration pane
 var frame = document.createElement('div');
 document.body.appendChild(frame);
 GM_config.init(
-    /* Fields object */ 
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'fields': // Fields object
+  {
+    'Name': // This is the id of the field
     {
-	'Name':
-	{
-		'label': 'Name', // Appears next to field
-		'type': 'text', // Makes this setting a text field
-		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
-	}
-    },
-    frame // Element used for the panel
-);
+      'label': 'Name', // Appears next to field
+      'type': 'text', // Makes this setting a text field
+      'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
+    }
+  },
+  'frame': frame // Element used for the panel
+});
 GM_config.open();
 ```
 
 ## Creating multiple instances
 Although GM_config has now been made object oriented so that multiple instances can exist in the same scope, for simplicity and backwards compatibility a default instance is created for you. However, if you want to use multiple instances of GM_config, simple create an instance of [[GM_configStruct|Internal-Documentation-Index]].
 ``` js
-var gmc = new GM_configStruct();
-gmc.id = "MyConfig"; // You need to use a different id for each instance
-gmc.init(
-    /* Fields object */ 
+var gmc = new GM_configStruct(
+{
+  'id': 'MyConfig', // You need to use a different id for each instance
+  'fields': // Fields object
+  {
+    'Name': // This is the id of the field
     {
-	'Name':
-	{
-		'label': 'Name', // Appears next to field
-		'type': 'text', // Makes this setting a text field
-		'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
-	}
+      'label': 'Name', // Appears next to field
+      'type': 'text', // Makes this setting a text field
+      'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
-);
+});
 ```
 
 ## In conclusion
