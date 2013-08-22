@@ -2,43 +2,26 @@
 In order to make it easier for others to add complex features, GM_config provides several events for which you can register callback functions. This page lists information about when these functions will be called, along with why they might be useful.
 
 ### Passing to init()
-Using the traditional method of GM_config initialization, you can pass the callback functions to GM_config.init():
+You can pass the callback functions to GM_config.init():
 ``` js
 GM_config.init(
-    'Script Settings', // Panel Title
-    /* Fields object */ 
-    {
-	'Name':
-	{
-		'label': 'Name', // Appears next to field
-		...
-	}
-    },
-    /* Callback functions object */
-    {
-        init: function() { alert('onInit()'); },
-        open: function() { alert('onOpen()'); },
-        save: function() { alert('onSave()'); },
-        close: function() { alert('onClose()'); },
-        reset: function() { alert('onReset()'); }
-    }
-);
-```
-You can also pass the callback functions object to GM_configStruct():
-``` js
-var gmc = new GM_configStruct(
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'title': 'Script Settings', // Panel Title
+  'fields': // Fields object
+  {
     ...
-    /* Callback functions object */
-    {
-        init: function() { alert('onInit()'); },
-        open: function() { alert('onOpen()'); },
-        save: function() { alert('onSave()'); },
-        close: function() { alert('onClose()'); },
-        reset: function() { alert('onReset()'); }
-    }
-);
+  },
+  'events': // Callback functions object
+  {
+    'init': function() { alert('onInit()'); },
+    'open': function() { alert('onOpen()'); },
+    'save': function() { alert('onSave()'); },
+    'close': function() { alert('onClose()'); },
+    'reset': function() { alert('onReset()'); }
+  }
+});
 ```
-Additionally, since the "open" callback is probably the most useful event, any function you pass to init() will be called on the "open" event.
 
 All callback functions will be stored as a property of the GM_config object with the first letter capitalized and preceded by "on" (i.e. the "open" callback is stored as GM_config.onOpen). The code literally works like this, so if you want to add your own custom callbacks, have at it.
 
