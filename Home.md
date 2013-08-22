@@ -146,5 +146,10 @@ var gmc = new GM_configStruct(
 gmc.open();
 ```
 
+## Calling GM_config.init() multiple times
+It is actually possible to call init() multiple times and actually change GM_config's settings (like title, fields, css, callback functions). Anything passed to init() will replace the current values, but anything you don't pass will remain the same (except "id", always pass the same "id"). This means that you can define to new fields or replace existing fields. If you want to remove a field, set it to ``null``. This all happens in memory so it's best if you don't do it while the settings panel is open or you might experience unintended consequences (you could just close and reopen the panel to get around this). 
+
+Changing the "id" can be problematic since it defines where values are stored (this also applies to changing the "id" you use in a new version of your script). Stored values will be lost if you change the "id" (obviously there are ways you can migrate these values if you know what you're doing).
+
 ## In conclusion
 For real-world examples look at [one of the scripts](http://userscripts.org/groups/68/scripts) that already use GM_config. The best example I've seen so far is probably [uso - Count Issue](http://userscripts.org/scripts/show/69307), so go ahead and give that a look if you want to see all the crazy stuff you can do with GM_config. My [unit test](https://userscripts.org/scripts/show/82984) may also be of some help.
