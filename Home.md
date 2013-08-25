@@ -151,5 +151,7 @@ It is actually possible to call init() multiple times and actually change GM_con
 
 Changing the "id" can be problematic since it defines where values are stored (this also applies to changing the "id" you use in a new version of your script). Stored values will be lost if you change the "id" (obviously there are ways you can migrate these values if you know what you're doing).
 
+So why is this useful? Well currently the best example I have of utilizing this feature is [[here|Fields#store-an-unsaved-value-separately]].
+
 ## In conclusion
 For real-world examples look at [one of the scripts](http://userscripts.org/groups/68/scripts) that already use GM_config. The best example I've seen so far is probably [uso - Count Issue](http://userscripts.org/scripts/show/69307), so go ahead and give that a look if you want to see all the crazy stuff you can do with GM_config. My [unit test](https://userscripts.org/scripts/show/82984) may also be of some help.
