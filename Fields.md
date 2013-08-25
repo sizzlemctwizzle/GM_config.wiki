@@ -273,7 +273,7 @@ GM_config.init(
           fields = langDefs[lang];
           fields.lang['default'] = lang;
 
-          // Re-initialize GM_config with for language change
+          // Re-initialize GM_config for the language change
           GM_config.init({ 'id': 'GM_config', 'fields': fields });
 
           // Refresh the config panel for the new language change
