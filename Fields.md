@@ -252,29 +252,57 @@ var langDefs = {
     }
   }
 };
-
 // Use field definitions for the stored language
 var fields = langDefs[lang];
-fields.lang['default'] = lang;
+
+// The title for the settings panel in different languages
+var titles = {
+  'en': 'Translations Dialog',
+  'de': 'Übersetzungen Dialog'
+};
+var title = titles[lang];
+
+// Translations for the buttons and reset link
+var saveButton = {'en': 'Save', 'de': 'Speichern'};
+var closeButton = {'en': 'Close', 'de': 'Schließen'};
+var resetLink = {
+  'en': 'Reset fields to default values', 
+  'de': 'Felder zurücksetzen auf Standardwerte'
+};
 
 GM_config.init(
 {
   'id': 'GM_config', // The id used for this instance of GM_config
-  'title': 'Translations Dialog',
+  'title': title,
   'fields': fields, // Fields object
   'events':
   {
-    save: function(values) { // All unsaved values are passed to save
+    'init': function() 
+    {
+      // You must manually set an unsaved value
+      GM_config.fields['lang'].value = lang; 
+    },
+    'open': function (doc) {
+      // translate the buttons
+      var config = this;
+      doc.getElementById(config.id + '_saveBtn').textContent = saveButton[lang];
+      doc.getElementById(config.id + '_closeBtn').textContent = closeButton[lang];
+      doc.getElementById(config.id + '_resetLink').textContent = resetLink[lang];
+    },
+    'save': function(values) { // All unsaved values are passed to save
       for (i in values) {
         if (i == 'lang' && values[i] != lang) {
           lang = values[i];
 
           // Use field definitions for the chosen language
           fields = langDefs[lang];
-          fields.lang['default'] = lang;
+          GM_config.fields['lang'].value = lang;
+
+          // Use the title for the chose language
+          title = titles[lang];
 
           // Re-initialize GM_config for the language change
-          GM_config.init({ 'id': 'GM_config', 'fields': fields });
+          GM_config.init({ 'id': 'GM_config', title: title, 'fields': fields });
 
           // Refresh the config panel for the new language change
           GM_config.close();
