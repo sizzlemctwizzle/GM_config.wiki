@@ -223,6 +223,66 @@ GM_config.init(
 });
 ```
 
+### Store an unsaved value separately
+Sometimes you need to store a value separately from others managed by GM_config so you can get at it without having to call init(). The best example of this is providing translations of you settings panel. Here is an example of how to get this done: 
+``` js
+// Retrieve language setting
+var lang = GM_config.getValue('lang', 'en');
+
+// Fields in different languages
+var langDefs = {
+  'en': // Fields in English
+  {
+    'lang':
+    {
+      'label': 'Choose Language',
+      'type': 'select',
+      'options': ['en', 'de']
+      'save': false, // This field's value will NOT be saved
+      'default': 'en' // This is important to set on unsaved fields
+    }
+  },
+  'de': // Fields in German
+  {
+    'lang':
+    {
+      'label': 'Sprache wählen',
+      'type': 'select',
+      'options': ['en', 'de']
+      'save': false, // This field's value will NOT be saved
+      'default': 'de' // This is important to set on unsaved fields
+    }
+  }
+};
+
+GM_config.init(
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'title': 'Translations Dialog',
+  'fields': fields, // Fields object
+  'events':
+  {
+    save: function(values) { // All unsaved values are passed to save
+      for (i in values) {
+        if (i == 'lang' && values[i] != lang) {
+          lang = values[i];
+
+          // Re-initialize GM_config with for language change
+          GM_config.init({ 'id': 'GM_config', 'fields': langDefs[lang] });
+
+          // Refresh the config panel for the new language change
+          GM_config.close();
+          GM_config.open();
+
+          // Save the chosen language for next time
+          GM_config.setValue('lang', lang);
+        }
+      }
+    }
+  }
+});
+```
+
 ## Custom field types
 
 GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store you data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods (check the GM_configField constructor for details). Here is some sample code to get you started:
