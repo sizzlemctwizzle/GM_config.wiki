@@ -238,8 +238,7 @@ var langDefs = {
       'label': 'Choose Language',
       'type': 'select',
       'options': ['en', 'de']
-      'save': false, // This field's value will NOT be saved
-      'default': 'en' // This is important to set on unsaved fields
+      'save': false // This field's value will NOT be saved
     }
   },
   'de': // Fields in German
@@ -249,11 +248,14 @@ var langDefs = {
       'label': 'Sprache wählen',
       'type': 'select',
       'options': ['en', 'de']
-      'save': false, // This field's value will NOT be saved
-      'default': 'de' // This is important to set on unsaved fields
+      'save': false // This field's value will NOT be saved
     }
   }
 };
+
+// Use field definitions for the stored language
+var fields = langDefs[lang];
+fields.lang['default'] = lang;
 
 GM_config.init(
 {
@@ -267,8 +269,12 @@ GM_config.init(
         if (i == 'lang' && values[i] != lang) {
           lang = values[i];
 
+          // Use field definitions for the chosen language
+          fields = langDefs[lang];
+          fields.lang['default'] = lang;
+
           // Re-initialize GM_config with for language change
-          GM_config.init({ 'id': 'GM_config', 'fields': langDefs[lang] });
+          GM_config.init({ 'id': 'GM_config', 'fields': fields });
 
           // Refresh the config panel for the new language change
           GM_config.close();
