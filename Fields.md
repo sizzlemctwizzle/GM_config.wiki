@@ -224,7 +224,7 @@ GM_config.init(
 ```
 
 ### Store an unsaved value separately
-Sometimes you need to store a value separately from others managed by GM_config so you can get at it without having to call init(). The best example of this is providing translations of you settings panel. Here is an example of how to get this done: 
+Sometimes you need to store a value separately from others managed by GM_config so you can get at it without having to call init(). The best example of this is providing translations of your settings panel. Here is an example of how to get this done: 
 ``` js
 // Retrieve language setting
 var lang = GM_config.getValue('lang', 'en');
