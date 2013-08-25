@@ -290,7 +290,7 @@ GM_config.init(
       doc.getElementById(config.id + '_resetLink').textContent = resetLink[lang];
     },
     'save': function(values) { // All unsaved values are passed to save
-      for (id in values) {
+      for (var id in values) {
         if (id == 'lang' && values[id] != lang) {
           lang = values[id];
 
