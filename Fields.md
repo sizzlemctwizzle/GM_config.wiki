@@ -237,7 +237,7 @@ var langDefs = {
     {
       'label': 'Choose Language',
       'type': 'select',
-      'options': ['en', 'de']
+      'options': ['en', 'de'],
       'save': false // This field's value will NOT be saved
     }
   },
@@ -247,7 +247,7 @@ var langDefs = {
     {
       'label': 'Sprache wählen',
       'type': 'select',
-      'options': ['en', 'de']
+      'options': ['en', 'de'],
       'save': false // This field's value will NOT be saved
     }
   }
