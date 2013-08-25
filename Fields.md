@@ -210,13 +210,20 @@ GM_config.init(
   },
   'events': 
   {
+    'init': function() {
+      // Setting "value" won't have any effect once the config panel is open
+      GM_config.fields['customCSS'].value = GM_config.fields['validCSS'].value;
+    },
     'open': function(doc) { 
-      var customCSS = GM_config.fields['customCSS'].node;
-      var validCSS = GM_config.fields['validCSS'].node;
-      customCSS.value = validCSS.value;
       customCSS.addEventListener('change', function () {
-        if(/\w+\s*\{\s*\w+\s*:\s*\w+[\s|\S]*\}/.test(customCSS.value))
-          validCSS.value = customCSS.value;
+        // toValue() will get you the current value of any field in the open panel
+        var customCSS = GM_config.fields['customCSS'].toValue();
+
+        // Only save valid CSS
+        if (/\w+\s*\{\s*\w+\s*:\s*\w+[\s|\S]*\}/.test(customCSS)) {
+          // In a hidden field "node" is the input element
+          GM_config.fields['validCSS'].node.value = customCSS;
+        } else alert('CSS is invalid!');
       }, false);
     }
   }
