@@ -290,9 +290,9 @@ GM_config.init(
       doc.getElementById(config.id + '_resetLink').textContent = resetLink[lang];
     },
     'save': function(values) { // All unsaved values are passed to save
-      for (i in values) {
-        if (i == 'lang' && values[i] != lang) {
-          lang = values[i];
+      for (id in values) {
+        if (id == 'lang' && values[id] != lang) {
+          lang = values[id];
 
           // Use field definitions for the chosen language
           fields = langDefs[lang];
@@ -316,7 +316,7 @@ GM_config.init(
   }
 });
 ```
-
+This code will actually translate the config panel immediately if the selected language is changed and saved (other values that have been modified will be saved as well), rather than requiring a page refresh. GM_config can be a very powerful tool, provided you know what you're doing.
 ## Custom field types
 
 GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store you data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods (check the GM_configField constructor for details). Here is some sample code to get you started:
