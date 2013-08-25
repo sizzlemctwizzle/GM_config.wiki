@@ -237,6 +237,7 @@ Sometimes you need to store a value separately from others managed by GM_config 
 var lang = GM_config.getValue('lang', 'en');
 
 // Fields in different languages
+// You could optimize this to avoid unnecessary repetition
 var langDefs = {
   'en': // Fields in English
   {
