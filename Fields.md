@@ -125,7 +125,7 @@ Using the above code, the "Male" and "Female" labels will appear to the right of
 ```
 
 ## hidden
-This field is stored as a string, will not be seen by the user, and uses an input element with a type of "checkbox". The default value is an empty string. There is no label for this field.
+This field is stored as a string, will not be seen by the user, and uses an input element with a type of "hidden". The default value is an empty string. There is no label for this field.
 ``` js
 GM_config.init(
 {
