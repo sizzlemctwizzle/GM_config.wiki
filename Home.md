@@ -145,6 +145,7 @@ var gmc = new GM_configStruct(
 });
 gmc.open();
 ```
+As you can see, you can do initialization using the constructor.
 
 ## Calling GM_config.init() multiple times
 It is actually possible to call init() multiple times and actually change GM_config's settings (like title, fields, css, callback functions). Anything passed to init() will replace the current values, but anything you don't pass will remain the same (except "id", always pass the same "id"). This means that you can define to new fields or replace existing fields. If you want to remove a field, set it to ``null``. This all happens in memory so it's best if you don't do it while the settings panel is open or you might experience unintended consequences (the easiest way to get around this is to just close and reopen the panel). You can also [[remove or reload fields|Fields#remove-and-reload-fields-in-the-gm_config-panel]] on the config panel manually, but you'll still have to write your own code to remove/modify existing [[section headings|Fields#sections]].
