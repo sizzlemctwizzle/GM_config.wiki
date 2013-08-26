@@ -184,6 +184,18 @@ GM_config.init(
 });
 ```
 
+## Remove and Reload fields in the GM_config panel
+
+You can actually remove a field from the config panel when it's open (if its value was changed it won't be saved):
+``` js
+GM_config.fields['fieldId'].remove();
+```
+You can also change a the value of a field and then reload it with that new value:
+``` js
+GM_config.fields['fieldId'].value = 'Some value';
+GM_config.fields['fieldId'].reload();
+```
+
 ## Prevent a field's value from being saved
 
 You may want to achieve some type of advanced behavior using a combination of existing field types, rather than going the whole hog and creating your own [[custom type|Fields#custom-field-types]]. For example, you may want to have a text field were users can enter their own CSS (for some purpose) that needs to be validated before it can be saved. 
@@ -358,6 +370,7 @@ GM_config.init(
 
         // toNode() is expected to return a DOM element
         // this is the element that will be appended to the config panel
+        // it will also be stored in this.wrapper so you don't always need to return this.node
         return this.node;
       },
       'toValue': function() {
