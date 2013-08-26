@@ -67,7 +67,7 @@ At the top of of the GUI window GM_config creates, there is a place where you ca
 GM_config.init(
 {
   'id': 'GM_config', // The id used for this instance of GM_config
-  **'title': 'Script Settings'**, // Panel Title
+  'title': 'Script Settings', // Panel Title
   'fields': // Fields object
   {
     'Name': // This is the id of the field
@@ -96,7 +96,7 @@ GM_config.init(
       'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
   },
-  **'css': '#GM_config_section_0 { display: none !important; }'** // CSS that will hide the section
+  'css': '#GM_config_section_0 { display: none !important; }' // CSS that will hide the section
 });
 ```
 
@@ -123,7 +123,7 @@ GM_config.init(
       'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
   },
-  **'frame': frame** // Element used for the panel
+  'frame': frame // Element used for the panel
 });
 GM_config.open();
 ```
