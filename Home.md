@@ -46,7 +46,7 @@ GM_config.init(
   }
 });
 ```
-As you can see, all [[fields|Fields]] get passed as a collection in the [[fields|Fields]] object. You can set the label next to the [[field|Fields]] so your users know they should enter their name here. There is a "type" parameter that lets you specify to GM_config what type of data should go in this [[field|Fields]]. The [[field|Fields]] above is a simple text input, but GM_config offers many different data types (for a list of all of the supported types see the [[Fields]] page. This call, as the name implies, initializes GM_config.
+As you can see, all [[fields|Fields]] get passed as a collection in the [[fields|Fields]] object. You can set the label next to the [[field|Fields]] so your users know they should enter their name here. There is a "type" parameter that lets you specify to GM_config what type of data should go in this [[field|Fields]]. The [[field|Fields]] above is a simple text input, but GM_config offers many different data types (for a list of all of the supported types see the [[Fields]] page). This call, as the name implies, initializes GM_config.
 
 ### Opening the configuration panel
 Once you have passed GM_config the information about all of your [[fields|Fields]] you can call the "open" method:
