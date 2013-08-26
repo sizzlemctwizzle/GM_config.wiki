@@ -129,7 +129,7 @@ GM_config.open();
 ```
 
 ## Creating multiple instances
-Although GM_config has now been made object oriented so that multiple instances can exist in the same scope, for simplicity and backwards compatibility a default instance is created for you. However, if you want to use multiple instances of GM_config, simple create an instance of [[GM_configStruct|Internal-Documentation-Index]].
+Although GM_config has now been made object oriented so that multiple instances can exist in the same scope, for simplicity and backwards compatibility a default instance is created for you. However, if you want to use multiple instances of GM_config, simply create an instance of [[GM_configStruct|Internal-Documentation-Index]].
 ``` js
 var gmc = new GM_configStruct(
 {
