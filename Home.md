@@ -67,7 +67,7 @@ At the top of of the GUI window GM_config creates, there is a place where you ca
 GM_config.init(
 {
   'id': 'GM_config', // The id used for this instance of GM_config
-  'title': 'Script Settings', // Panel Title
+  **'title': 'Script Settings'**, // Panel Title
   'fields': // Fields object
   {
     'Name': // This is the id of the field
@@ -81,7 +81,7 @@ GM_config.init(
 ```
 
 ## Customizing GM_config
-Finally, the GUI that GM_config creates is very bare bones. This is intentional since I wanted to leave it up to my users to style things to their liking. Inspect the source of the GUI and you will notice that almost everything has an class and/or unique id. To apply a custom style when the GUI is open, just pass your CSS as a string to the init method just like you did with the title above.
+Finally, the GUI that GM_config creates is very bare bones. This is intentional since I wanted to leave it up to my users to style things to their liking. Inspect the source of the GUI and you will notice that almost every element has a class and/or unique id. To apply a custom style when the GUI is open, just pass your CSS as a string to the init method just like you did with the title above.
 ``` js
 GM_config.init(
 {
@@ -96,7 +96,7 @@ GM_config.init(
       'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
   },
-  'css': '#GM_config_section_0 { display: none !important; }' // CSS that will hide the section
+  **'css': '#GM_config_section_0 { display: none !important; }'** // CSS that will hide the section
 });
 ```
 
@@ -123,7 +123,7 @@ GM_config.init(
       'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
   },
-  'frame': frame // Element used for the panel
+  **'frame': frame** // Element used for the panel
 });
 GM_config.open();
 ```
