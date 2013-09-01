@@ -339,55 +339,114 @@ GM_config.init(
 This code will actually translate the config panel immediately if the selected language is changed and saved (other values that have been modified will be saved as well), rather than requiring a page refresh. GM_config can be a very powerful tool, provided you know what you're doing.
 ## Custom field types
 
-GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store your data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods (check the GM_configField constructor for details). Here is some sample code to get you started:
+GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store your data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods (check the GM_configField constructor for details). Here is some code that implements a field for entering dates:
 ``` js
 GM_config.init(
 {
   'id': 'GM_config',
   'fields': 
   {
-    'configLink':
-    { // All of these properties will be accessible on this.settings
-      'type': 'link',
-      'label': 'GM_config',
-      'href': 'https://github.com/sizzlemctwizzle/GM_config'
+    'birthday': {
+      'label': 'Date of Birth',
+      'type': 'date',
+      'format': 'dd/mm/yyyy'
     }
   },
   'types':
   {
-    // This type displays a static link
-    'link': {
-      'default': '#', // default value for this type
-      'toNode': function() {
-        var target = this.settings.target;
+    'date': {
+      'default': null,
+        toNode: function(configId) {
+          var field = this.settings,
+              value = this.value,
+              id = this.id,
+              create = this.create,
+              format = (field.format || 'mm/dd/yyyy').split('/'),
+              slash = null,
+              retNode = create('div', { className: 'config_var',
+                id: configId + '_' + id + '_var',
+                title: field.title || '' });
 
-        // Store what ever relevant element you need for toValue()
-        this.node = this.create('a', {textContent: this.settings.label,
-          href: this.settings.href, target: target || '_blank'});
+          // Save the format array to the field object so
+          // it's easier to hack externally
+          this.format = format;
 
-        // This field type is static so it doesn't need to be saved
-        this.save = false;
+          // Create the field lable
+          retNode.appendChild(create('label', {
+            innerHTML: field.label,
+            id: configId + '_' + id + '_field_label',
+            for: configId + '_field_' + id,
+            className: 'field_label'
+          }));
 
-        // toNode() is expected to return a DOM element
-        // this is the element that will be appended to the config panel
-        // it will also be stored in this.wrapper so you don't always need to return this.node
-        return this.node;
-      },
-      'toValue': function() {
-        // toValue() is expect to return a string value
-        // this is the value that is stored for this field
-        // this value will also be stored on this.value
-        // this.node will be null if the config panel is closed
-        return this.node ? this.node.href || null;
-      },
-      'reset': function() {
-        // reset() is expected to reset the field to its default
-        if (this.node) { 
-          this.node.textContent = 'Link';
-          this.node.href = this['default'];
+          // Create the inputs for each part of the date
+          value = value ? value.split('/') : this['default'];
+          for (var i = 0, len = format.length; i < len; ++i) {
+            var props = {
+              id: configId + '_field_' + id + '_' + format[i],
+              type: 'text',
+              size: format[i].length,
+              value: value[i] || '',
+              onkeydown: function(e) {
+                var input = e.target;
+                if (input.value.length >= input.size)
+                  input.value = input.value.substr(0, input.size - 1);
+              }
+            };
+            
+            // Jump to the next input once one is complete
+            // This saves the user a little work
+            if (i < format.length - 1) {
+              slash = create(' / ');
+              props.onkeyup = function(e) {
+                var input = e.target,
+                    inputs = input.parentNode.getElementsByTagName('input'),
+                    num = 0;
+
+                for (; num < inputs.length && input != inputs[num]; ++num);
+                if (input.value.length >= input.size)
+                  inputs[num + 1].focus();
+              }
+            } else slash = null;
+
+            // Actually create and append the input element
+            retNode.appendChild(create('input', props));
+            if (slash) retNode.appendChild(slash);
+          }
+
+          return retNode;
+        },
+        toValue: function() {
+          var rval = null;
+          if (this.wrapper) {
+            var inputs = this.wrapper.getElementsByTagName('input');
+            rval = '';
+
+            // Join the field values together seperated by slashes
+            for (var i = 0, len = inputs.length; i < len; ++i) {
+              // Don't save values that aren't numbers
+              if (isNaN(Number(inputs[i].value))) {
+                alert('Date is invalid');
+                return null;
+              }
+              rval += inputs[i].value + (i < len - 1 ? '/' : '');
+            }
+          }
+
+          // We are just returning a string to be saved
+          // If you want to use this value you'll want a Date object
+          return rval;
+        },
+        reset: function() {
+          // Empty all the input fields
+          if (this.wrapper) {
+            var inputs = this.wrapper.getElementsByTagName('input');
+            for (var i = 0, len = inputs.length; i < len; ++i)
+              inputs[i].value = '';
+          }
         }
-      }
     }
   }
 });
 ```
+The complexity of the above code illustrates exactly why we don't implement a field type for everyone's needs. Not many people would need this functionality and GM_config would quickly become bloated. Instead, GM_config makes it easy for *you* to implement complex fields that you need. You could easily package code like this together and share the library with others. I might even link to it here.
