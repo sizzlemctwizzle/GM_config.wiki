@@ -190,7 +190,7 @@ You can actually remove a field from the config panel when it's open (if its val
 ``` js
 GM_config.fields['fieldId'].remove();
 ```
-You can also change a the value of a field and then reload it with that new value:
+You can also change the value of a field and then reload it with that new value:
 ``` js
 GM_config.fields['fieldId'].value = 'Some value';
 GM_config.fields['fieldId'].reload();
