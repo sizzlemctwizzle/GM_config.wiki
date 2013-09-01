@@ -406,7 +406,7 @@ GM_config.init(
                 for (; num < inputs.length && input != inputs[num]; ++num);
                 if (input.value.length >= input.size)
                   inputs[num + 1].focus();
-              }
+              };
             } else slash = null;
 
             // Actually create and append the input element
