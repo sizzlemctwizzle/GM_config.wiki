@@ -124,6 +124,23 @@ Using the above code, the "Male" and "Female" labels will appear to the right of
       ...
 ```
 
+## textarea
+This type of field uses a textarea element and its default value is an empty string. Be careful when using this field type because all settings are converted to a JSON string when saved, so too much text entered in this field might cause a slow-down when reading and saving values. Also, when localStorage is used, there is a size limit on the amount of data that can be stored. I recommend adding an onchanged listener to this field to enforce a maximum length of input.
+``` js
+GM_config.init(
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'fields': // Fields object
+  {
+    'bunchOtext': {
+      'label': 'Bunch of Text',
+      'type': 'textarea',
+      'default': 'I actually did\'t realize we had this field type until recently...'
+    }
+  }
+});
+```
+
 ## hidden
 This field is stored as a string, will not be seen by the user, and uses an input element with a type of "hidden". The default value is an empty string. There is no label for this field.
 ``` js
