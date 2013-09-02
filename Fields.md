@@ -132,7 +132,8 @@ GM_config.init(
   'id': 'GM_config', // The id used for this instance of GM_config
   'fields': // Fields object
   {
-    'bunchOtext': {
+    'bunchOtext':
+    {
       'label': 'Bunch of Text',
       'type': 'textarea',
       'default': 'Enter some text here...'
