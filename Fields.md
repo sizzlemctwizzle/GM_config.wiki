@@ -135,7 +135,7 @@ GM_config.init(
     'bunchOtext': {
       'label': 'Bunch of Text',
       'type': 'textarea',
-      'default': 'I actually did\'t realize we had this field type until recently...'
+      'default': 'Enter some text here...'
     }
   }
 });
