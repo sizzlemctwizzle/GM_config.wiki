@@ -26,7 +26,7 @@ GM_config.init(
 All callback functions will be stored as a property of the GM_config object with the first letter capitalized and preceded by "on" (i.e. the "open" callback is stored as GM_config.onOpen). The code literally works like this, so if you want to add your own custom callbacks, have at it.
 
 ## onInit()
-This function will be called once GM_config has been completely initialized. Although, the configuration panel is not open yet, all values have been set. If you want to do some kind of serious modification of GM_config internals (adding a new type of field, for instance), this is probably the best time to do it.
+This function will be called once GM_config has been completely initialized. Although, the configuration panel is not open yet, all values have been set. If you want to do some kind of serious modification of GM_config internals, this is probably the best time to do it.
 
 ## onOpen(document, window, frame)
 This function will be called once the configuration panel is open and completely loaded. All the fields have been created and added to the frame. This function is passed three helpful arguments: document (the document object the frame is in), window (the window of the frame), frame (the actual object containing the panel). There are endless possible ways you can modify the configuration panel with the callback.
