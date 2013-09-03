@@ -33,7 +33,7 @@ GM_config.init(
     'Age':
     {
       'label': 'Age', // Appears next to field
-      'type': 'in', // Makes this setting a text input
+      'type': 'unsigned int', // Makes this setting a text input
       'min': 13, // Optional lower range limit
       'max': 122, // Optional upper range limit
       'default': 20 // Default value if user doesn't change it
