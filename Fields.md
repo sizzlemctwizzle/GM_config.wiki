@@ -404,7 +404,7 @@ GM_config.init(
               id: configId + '_field_' + id + '_' + format[i],
               type: 'text',
               size: format[i].length,
-              value: value[i] || '',
+              value: value ? value[i] : '',
               onkeydown: function(e) {
                 var input = e.target;
                 if (input.value.length >= input.size)
