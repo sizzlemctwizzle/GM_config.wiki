@@ -1,5 +1,5 @@
 ## About Fields
-Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header. All fields have default values that will be used if you don't include a default property with your field definition. If you list the "label" property first in the field definition, it will appear to the left of the field, otherwise it will appear to the right. If you don't set a "label" property for the field, then no label element will be added. All fields can also have a "title" property that will show the text as a tooltip when hovering over the field.
+Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header (both of which can be strings or DOM elements). All fields have default values that will be used if you don't include a default property with your field definition. If you list the "label" property first in the field definition, it will appear to the left of the field, otherwise it will appear to the right. If you don't set a "label" property for the field, then no label element will be added. All fields can also have a "title" property that will show the text as a tooltip when hovering over the field.
 
 ## text, int, float
 Each of these field types (text, int, float) use an input element with a type of "text". The difference is that GM_config enforces that "int" and "float" fields actually conform to those datatypes, and prevents the user from entering invalid data. Both "int" and "float" types can be prefixed with "unsigned" to ensure the value entered is non-negative.
@@ -181,7 +181,7 @@ GM_config.init(
 ```
 
 ## Sections
-The GM_config panel can optionally be divided into sections. Simply add a "section" property to any field and it, and any fields following it, will be placed into a new section. Each section has a header, and for convenience, each section is put in a dedicated block element (some people have used this to make sections collapsible). The section property can take a one or a two element string array (or just a single string), in which the first string will be used as the heading and the second string will be used as a subheading. Single heading:
+The GM_config panel can optionally be divided into sections. Simply add a "section" property (which can be a string or a DOM element) to any field  and it, and any fields following it, will be placed into a new section. Each section has a header, and for convenience, each section is put in a dedicated block element (some people have used this to make sections collapsible). The section property can take a one or a two element string array (or just a single string), in which the first string will be used as the heading and the second string will be used as a subheading. Single heading:
 ``` js
 GM_config.init(
 {
