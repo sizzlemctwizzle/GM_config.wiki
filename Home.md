@@ -79,6 +79,19 @@ GM_config.init(
   }
 });
 ```
+Optionally, you could also set title property to a DOM element (for instance if you want to provide a link):
+``` js
+// Create the title link
+var title = document.createElement('a');
+title.textContent = 'Script Settings';
+title.href = 'https://github.com/sizzlemctwizzle/GM_config';
+
+GM_config.init(
+{
+  'id': 'GM_config', // The id used for this instance of GM_config
+  'title': title, // Panel Title
+  ...
+```
 
 ## Customizing GM_config
 Finally, the GUI that GM_config creates is very bare bones. This is intentional since I wanted to leave it up to my users to style things to their liking. Inspect the source of the GUI and you will notice that almost every element has a class and/or unique id. To apply a custom style when the GUI is open, just pass your CSS as a string to the init method just like you did with the title above.
