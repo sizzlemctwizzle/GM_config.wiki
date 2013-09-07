@@ -189,7 +189,7 @@ GM_config.init(
 ```
 
 ## Sections
-The GM_config panel can optionally be divided into sections. Simply add a "section" property (which can be a string or a DOM element) to any field  and it, and any fields following it, will be placed into a new section. Each section has a header, and for convenience, each section is put in a dedicated block element (some people have used this to make sections collapsible). The section property can take a one or a two element string array (or just a single string), in which the first string will be used as the heading and the second string will be used as a subheading. Single heading:
+The GM_config panel can optionally be divided into sections. Simply add a "section" property (which can be a string or a DOM element) to any field  and it, and any fields following it, will be placed into a new section. Each section has a header, and for convenience, each section is put in a dedicated block element (some people have used this to make sections collapsible). The section property can take a one or a two element array (or just a single string or DOM element), in which the first element will be used as the heading and the second element will be used as a subheading. Single heading:
 ``` js
 GM_config.init(
 {
