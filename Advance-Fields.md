@@ -1,3 +1,5 @@
+This page details how to do more complex things with your fields, including implementing your own custom field types.
+
 ## Remove and Reload fields in the GM_config panel
 
 You can actually remove a field from the config panel when it's open (if its value was changed it won't be saved):
