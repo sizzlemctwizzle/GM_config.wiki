@@ -2,7 +2,7 @@
 Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header (both of which can be strings or DOM elements). 
 
 ### Common field properties
-1. All fields have default values that will be used if you don't include a default property with your field definition. 
+1. All fields have default values that will be used if you don't include a "default" property with your field definition. 
 
 2. If you list the "label" property (which is optional and will not appear if you don't set it) first in the field definition, it will appear to the left of the field, otherwise it will appear to the right. Sometimes this can get annoying so you can use a "labelPos" property with a value of either "left", "right", "above", or "below" to control the position of the label in relation to the field.
 
