@@ -1,5 +1,12 @@
 ## About Fields
-Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header (both of which can be strings or DOM elements). All fields have default values that will be used if you don't include a default property with your field definition. If you list the "label" property first in the field definition, it will appear to the left of the field, otherwise it will appear to the right. If you don't set a "label" property for the field, then no label element will be added. All fields can also have a "title" property that will show the text as a tooltip when hovering over the field.
+Each type of field that GM_config supports allows a different type of value to be saved using the GUI. Each of these fields has a corresponding label and optionally a section header (both of which can be strings or DOM elements). 
+
+### Common field properties
+1. All fields have default values that will be used if you don't include a default property with your field definition. 
+
+2. If you list the "label" property (which is optional and will not appear if you don't set it) first in the field definition, it will appear to the left of the field, otherwise it will appear to the right. Sometimes this can get annoying so you can use a "labelPos" property with a value of either "left", "right", "above", or "below" to control the position of the label in relation to the field.
+
+3. All fields can also have a "title" property that will show the text as a tooltip when hovering over the field.
 
 ## text, int, float
 Each of these field types (text, int, float) use an input element with a type of "text". The difference is that GM_config enforces that "int" and "float" fields actually conform to those datatypes, and prevents the user from entering invalid data. Both "int" and "float" types can be prefixed with "unsigned" to ensure the value entered is non-negative.
@@ -123,6 +130,7 @@ Using the above code, the "Male" and "Female" labels will appear to the right of
       'label': 'Gender', // Appears next to field
       ...
 ```
+Alternatively, you can use a "labelPos" property to set the radio labels to the "left" or "right" of the radio element.
 
 ## textarea
 This type of field uses a textarea element and its default value is an empty string. Be careful when using this field type because all settings are converted to a JSON string when saved, so too much text entered in this field might cause a slow-down when reading and saving values. Also, when localStorage is used, there is a size limit on the amount of data that can be stored. I recommend adding an onchanged listener to this field to enforce a maximum length of input (or making this an unsaved field and [[storing the value separately|Fields#store-an-unsaved-value-separately]]).
