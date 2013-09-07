@@ -210,4 +210,4 @@ GM_config.init(
 });
 ```
 ## Advance Field Usage
-The above documentation gives you the basics of how to use the fields provided by GM_config. For more advanced field usage, see [[this page|Advance-Fields]].
+The above documentation gives you the basics of how to use the field types provided by GM_config. For more advanced field usage, see [[this page|Advance-Fields]].
