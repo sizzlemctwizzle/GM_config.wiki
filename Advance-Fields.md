@@ -1,4 +1,4 @@
-This page details how to do more complex things with your fields, including implementing your own custom field types.
+This page details how to do more complex things with your fields, including implementing your own [[custom field types|Advance-Fields#custom-field-types]].
 
 ## Remove and Reload fields in the GM_config panel
 
@@ -155,7 +155,7 @@ GM_config.init(
 This code will actually translate the config panel immediately if the selected language is changed and saved (other values that have been modified will be saved as well), rather than requiring a page refresh. GM_config can be a very powerful tool, provided you know what you're doing.
 ## Custom field types
 
-GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store your data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods (check the GM_configField constructor for details). Here is some code that implements a field for entering dates:
+GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store your data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods ([check](https://github.com/sizzlemctwizzle/GM_config/blob/master/gm_config.js) the GM_configField constructor for details). Here is some code that implements a field for entering dates:
 ``` js
 GM_config.init(
 {
