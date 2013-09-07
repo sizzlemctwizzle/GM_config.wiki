@@ -1,4 +1,4 @@
-This page details how to do more complex things with your fields, including implementing your own [[custom field types|Advance-Fields#custom-field-types]].
+This page details more complex field usage, including implementing your own [[custom field types|Advance-Fields#custom-field-types]].
 
 ## Remove and Reload fields in the GM_config panel
 
