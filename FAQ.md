@@ -6,7 +6,7 @@ You should also be aware that his version is released under a [different license
 
 ### Why is GM_config so ugly?
 
-By design the style of GM_config is minimalistic. I'm the type of person who worries more about how something works than how it looks. Plus loading up GM_config with some fancy style rules would IMO encourage users to just leave things the way they are rather than trying to match the look of the site their user script runs on. By giving you something bare-bones, I inspire your inner code monkey to make you want to tinker with the panel the way you would a website. However, unlike many websites, everything in the settings panel has its own class or even a unique id. See the [[relevant section|Home#customizing-gm_config]] of the home page for more information on style customization.
+By design the style of GM_config is minimalistic. I'm the type of person who worries more about how something works than how it looks. Plus loading up GM_config with some fancy style rules would IMO encourage users to just leave things the way they are rather than trying to match the look of the site their user script runs on. By giving you something bare-bones, I inspire your inner code monkey to tinker with the panel the way you would a website. However, unlike many websites, everything in the settings panel has its own class or even a unique id. See the [[relevant section|Home#customizing-gm_config]] of the home page for more information on style customization.
 
 ### Will you add feature x?
 
