@@ -13,6 +13,7 @@ There are two ways to include GM_config in a script:
 // @require            https://raw.github.com/sizzlemctwizzle/GM_config/master/gm_config.js
 // @grant              GM_getValue
 // @grant              GM_setValue
+// @grant              GM_log
 // ==/UserScript==
 ```
 You may want to point your @require to the [latest commit](https://github.com/sizzlemctwizzle/GM_config/blob/HEAD/gm_config.js) (use the "Raw" button) because, as one of my users can attest, sometimes my half-ass changes can unintentionally break something.
