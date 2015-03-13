@@ -20,7 +20,7 @@ To accomplish this you set the "save" property on the text field to ``false``. T
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'customCSS': 
@@ -108,7 +108,7 @@ var resetLink = {
 
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'title': title,
   'fields': fields, // Fields object
   'events':
@@ -138,7 +138,7 @@ GM_config.init(
           title = titles[lang];
 
           // Re-initialize GM_config for the language change
-          GM_config.init({ 'id': 'GM_config', title: title, 'fields': fields });
+          GM_config.init({ 'id': 'MyConfig', title: title, 'fields': fields });
 
           // Refresh the config panel for the new language change
           GM_config.close();
@@ -159,7 +159,7 @@ GM_config only provides support for graphical input of some basic datatypes. It 
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config',
+  'id': 'MyConfig',
   'fields': 
   {
     'birthday': {
