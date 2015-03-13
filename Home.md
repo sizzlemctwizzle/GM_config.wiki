@@ -1,4 +1,4 @@
-## ![Icon](https://github.com/sizzlemctwizzle/GM_config/raw/master/gm_config_icon_large.png) About GM_config
+## ![Icon](https://github.com/sizzlemctwizzle/GM_config/raw/master/gm_config_icon_large.png)About GM_config
 GM_config is a user script library that allows the user to edit certain saved values through a graphical settings menu. This framework was specifically designed to abstract the creation of this menu so the script author could focus more time on integrating these saved values into their script. GM_config dynamically builds its graphical interface using the DOM API, which means it doesn't contain a single string of HTML.
 
 ## Including GM_config in your script
