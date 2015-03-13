@@ -6,7 +6,7 @@ You can pass the callback functions to GM_config.init():
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'title': 'Script Settings', // Panel Title
   'fields': // Fields object
   {
