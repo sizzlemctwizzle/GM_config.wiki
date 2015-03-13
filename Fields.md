@@ -15,7 +15,7 @@ The default value for the "text" field type is an empty string.
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Name':
@@ -34,7 +34,7 @@ The default value for the "int" field type is zero.
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Age':
@@ -53,7 +53,7 @@ The default value for the "float" field type is zero.
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Income':
@@ -71,7 +71,7 @@ This type of field is stored as a boolean value and is displayed as an input ele
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Status':
@@ -89,7 +89,7 @@ This type of field is stored as a string and displayed using a dropdown box (a s
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Work':
@@ -108,7 +108,7 @@ This type of field is stored as a string and displayed using a series of radio e
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Gender':
@@ -137,7 +137,7 @@ This type of field uses a textarea element and its default value is an empty str
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'bunchOtext':
@@ -155,7 +155,7 @@ This field is stored as a string, will not be seen by the user, and uses an inpu
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Secret':
@@ -172,7 +172,7 @@ This field is used to create a clickable button and uses an input element with a
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Button':
@@ -193,7 +193,7 @@ The GM_config panel can optionally be divided into sections. Simply add a "secti
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Name':
