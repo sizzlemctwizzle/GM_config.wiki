@@ -2,23 +2,19 @@
 GM_config is a user script library that allows the user to edit certain saved values through a graphical settings menu. This framework was specifically designed to abstract the creation of this menu so the script author could focus more time on integrating these saved values into their script.
 
 ## Including GM_config in your script
-There are two ways to include GM_config in a script:
+To include GM_config in a script use an [@require](http://wiki.greasespot.net/Metadata_Block#.40require)
 
-1. If you only intend for your script to be used with Greasemonkey (or Scriptish/Tampermonkey/Violentmonkey) you can use [@require](http://wiki.greasespot.net/Metadata_Block#.40require)
 ``` js
 // ==UserScript==
 // @name               Script Name
 // @namespace          Script Namespace
-// @include            http://userscripts.org/scripts/show/82984
-// @require            https://raw.github.com/sizzlemctwizzle/GM_config/master/gm_config.js
+// @require            https://openuserjs.org/src/libs/sizzle/GM_config.js
 // @grant              GM_getValue
 // @grant              GM_setValue
 // @grant              GM_log
 // ==/UserScript==
 ```
-You may want to point your @require to the [latest commit](https://github.com/sizzlemctwizzle/GM_config/blob/HEAD/gm_config.js) (use the "Raw" button) because, as one of my users can attest, sometimes my half-ass changes can unintentionally break something.
-
-2. If you want your script to be used with other browsers that support user scripting, copy the [current source](https://raw.github.com/sizzlemctwizzle/GM_config/master/gm_config.js) of GM_config and put it at the beginning of your script. **Note:** GM_config uses localStorage to store saved values in environments that don't provide GM_getValue/GM_setValue (this includes when you use an ``@grant none`` in Greasemonkey). This means that the stored settings will only be accessible on the same domain.
+That is all you need to use the library. However, if you're okay will using [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API) (because you are only running your script own one domain that you also trust) to store the saved values, you can remove the `@grant` lines.
 
 ## Getting Started
 The basic concept of GM_config revolves around the concept of [["fields"|Fields]]. These are a collection of [JSON](http://en.wikipedia.org/wiki/Json) objects that you pass to GM_config to represent values, and the information about these values, that you want GM_config to store and allow the users of your script to edit through the graphical interface. For instance, say I want the user to be able to enter their name so I can give them a personalized greeting each time they run my script. The JSON of that field would look like this:
