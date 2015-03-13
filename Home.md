@@ -31,7 +31,7 @@ All I have to do is pass this JSON to the GM_config.init function:
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Name': // This is the id of the field
@@ -63,7 +63,7 @@ At the top of of the GUI window GM_config creates, there is a place where you ca
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'title': 'Script Settings', // Panel Title
   'fields': // Fields object
   {
@@ -85,7 +85,7 @@ title.href = 'https://github.com/sizzlemctwizzle/GM_config';
 
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'title': title, // Panel Title
   ...
 ```
@@ -95,7 +95,7 @@ Finally, the GUI that GM_config creates is very bare bones. This is intentional 
 ``` js
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'title': 'Script Settings', // Panel Title
   'fields': // Fields object
   {
@@ -106,7 +106,7 @@ GM_config.init(
       'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
     }
   },
-  'css': '#GM_config_section_0 { display: none !important; }' // CSS that will hide the section
+  'css': '#MyConfig_section_0 { display: none !important; }' // CSS that will hide the section
 });
 ```
 
@@ -123,7 +123,7 @@ var frame = document.createElement('div');
 document.body.appendChild(frame);
 GM_config.init(
 {
-  'id': 'GM_config', // The id used for this instance of GM_config
+  'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
   {
     'Name': // This is the id of the field
@@ -139,11 +139,11 @@ GM_config.open();
 ```
 
 ## Creating multiple instances
-Although GM_config has now been made object oriented so that multiple instances can exist in the same scope, for simplicity and backwards compatibility a default instance is created for you. However, if you want to use multiple instances of GM_config, simply create an instance of [[GM_configStruct|Internal-Documentation-Index]].
+Although GM_config has now been made object oriented so that multiple instances can exist in the same scope, for simplicity and backwards compatibility a default instance is created for you. However, if you want to use multiple instances of GM_config, simply create an instance of [[GM_configStruct|Internal-Documentation-Index]]. You must use a different `id` value for each instance.
 ``` js
 var gmc = new GM_configStruct(
 {
-  'id': 'MyConfig', // You need to use a different id for each instance
+  'id': 'YourConfig', // You need to use a different id for each instance
   'fields': // Fields object
   {
     'Name': // This is the id of the field
