@@ -14,7 +14,7 @@ To include GM_config in a script use an [@require](http://wiki.greasespot.net/Me
 // @grant              GM_log
 // ==/UserScript==
 ```
-That is all you need to use the library. However, if you're okay will using [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API) (because you are only running your script on a single domain that you also trust) to store the saved values, you can remove the `@grant` lines.
+That is all you need to use the library. However, if you're okay will using [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API) (because you are only running your script on a single domain that you also trust) to store the saved values, you can remove the `@grant` lines. I often like to brag that it can run on an [ordinary web page](http://sizzlemctwizzle.github.io/GM_config/) in a modern browser.
 
 ## Getting Started
 The basic concept of GM_config revolves around the concept of [["fields"|Fields]]. These are a collection of [JSON](http://en.wikipedia.org/wiki/Json) objects that you pass to GM_config to represent values, and the information about these values, that you want GM_config to store and allow the users of your script to edit through the graphical interface. For instance, say I want the user to be able to enter their name so I can give them a personalized greeting each time they run my script. The JSON of that field would look like this:
