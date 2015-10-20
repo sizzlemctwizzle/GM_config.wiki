@@ -43,13 +43,13 @@ GM_config.init(
       GM_config.fields['customCSS'].value = GM_config.fields['validCSS'].value;
     },
     'open': function(doc) { 
-      customCSS.addEventListener('change', function () {
+      GM_config.fields['customCSS'].node.addEventListener('change', function () {
         // toValue() will get you the current value of any field in the open panel
         var customCSS = GM_config.fields['customCSS'].toValue();
 
         // Only save valid CSS
         if (/\w+\s*\{\s*\w+\s*:\s*\w+[\s|\S]*\}/.test(customCSS)) {
-          // In a hidden field "node" is the input element
+          // In a hidden field, "node" is the input element
           GM_config.fields['validCSS'].node.value = customCSS;
         } else alert('CSS is invalid!');
       }, false);
@@ -139,7 +139,7 @@ GM_config.init(
           fields = langDefs[lang];
           GM_config.fields['lang'].value = lang;
 
-          // Use the title for the chose language
+          // Use the title for the chosen language
           title = titles[lang];
 
           // Re-initialize GM_config for the language change
