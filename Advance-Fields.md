@@ -62,6 +62,11 @@ GM_config.init(
 Sometimes you need to store a value separately from others managed by GM_config so you can get at it without having to call init(). The best example of this is providing translations of your settings panel. Here is an example of how to get this done: 
 ``` js
 // Retrieve language setting
+// Note: getValue(key, default) is a method that taps directly
+// into storage implementation that GM_config uses.
+// The difference is that GM_config serializes all
+// the data it manages and saves it as a single value
+// with GM_config.setValue(GM_config.id, data)
 var lang = GM_config.getValue('lang', 'en');
 
 // Fields in different languages
