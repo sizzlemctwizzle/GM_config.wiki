@@ -50,7 +50,7 @@ Once you have passed GM_config the information about all of your [[fields|Fields
 ``` js
 GM_config.open();
 ```
-That function displays the GUI to the user, where in this case they can easily enter their name. They can also save their changed value so that when they open the GUI in the future it will display their name again. How you invoke the open method to show the GUI is completely your responsibility.
+That function displays the GUI to the user, which in this case lets them easily enter their name. They can also save their changed value so that when they open the GUI in the future it will display their name again. How you invoke the open method to show the GUI is completely your responsibility.
 
 ### Accessing a field's value
 To gain access to their name programmatically you can use:
@@ -162,7 +162,7 @@ It is actually possible to call init() multiple times and actually change GM_con
 
 Changing the "id" can be problematic since it defines where values are stored (this also applies to changing the "id" you use in a new version of your script). Stored values will be lost if you change the "id" (obviously there are ways you can migrate these values if you know what you're doing).
 
-So why is this useful? Well currently the best example I have of utilizing this feature is [[here|Advance-Fields#store-an-unsaved-value-separately]]
+So why is this useful? Well currently the best example I have of utilizing this feature is [[here|Advance-Fields#store-an-unsaved-value-separately]].
 
 ## In conclusion
 For real-world examples look at [one of the scripts](https://openuserjs.org/libs/sizzle/GM_config) that already use GM_config. My [unit test](https://openuserjs.org/scripts/sizzle/The_GM_config_Unit_Test) may also be of some help.
