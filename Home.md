@@ -162,7 +162,7 @@ It is actually possible to call init() multiple times and actually change GM_con
 
 Changing the "id" can be problematic since it defines where values are stored (this also applies to changing the "id" you use in a new version of your script). Stored values will be lost if you change the "id" (obviously there are ways you can migrate these values if you know what you're doing).
 
-So why is this useful? Well currently the best example I have of utilizing this feature is [[here|Fields#store-an-unsaved-value-separately]].
+So why is this useful? Well currently the best example I have of utilizing this feature is [[here|Advance-Fields#store-an-unsaved-value-separately]]
 
 ## In conclusion
 For real-world examples look at [one of the scripts](https://openuserjs.org/libs/sizzle/GM_config) that already use GM_config. My [unit test](https://openuserjs.org/scripts/sizzle/The_GM_config_Unit_Test) may also be of some help.
