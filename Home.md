@@ -11,7 +11,6 @@ To include GM_config in a script use an [@require](http://wiki.greasespot.net/Me
 // @require            https://openuserjs.org/src/libs/sizzle/GM_config.js
 // @grant              GM_getValue
 // @grant              GM_setValue
-// @grant              GM_log
 // ==/UserScript==
 ```
 That is all you need to use the library. However, if you're okay with using [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API) (because you are only running your script on a single domain that you also trust) to store the saved values, you can remove the `@grant` lines. I often like to brag that GM_config can run on an [ordinary web page](http://sizzlemctwizzle.github.io/GM_config/) in a modern browser.
