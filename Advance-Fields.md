@@ -1,15 +1,14 @@
 This page details more complex field usage, including implementing your own [[custom field types|Advance-Fields#custom-field-types]].
 
-## Remove and Reload fields in the GM_config panel
+## Remove and Set fields in the GM_config panel
 
 You can actually remove a field from the config panel when it's open (if its value was changed it won't be saved):
 ``` js
 GM_config.fields['fieldId'].remove();
 ```
-You can also change the value of a field and then reload it with that new value:
+You can also change the value of a field when the config panel is open the same way you would when it's closed:
 ``` js
-GM_config.fields['fieldId'].value = 'Some value';
-GM_config.fields['fieldId'].reload();
+GM_config.set('fieldId', 'Some value');
 ```
 
 ## Prevent a field's value from being saved
