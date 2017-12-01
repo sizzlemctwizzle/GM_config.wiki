@@ -27,6 +27,6 @@ Getting the value of a field in the settings panel is actually easy (by design):
 var savedValue = GM_config.get('fieldId');
 
 // getting the value in the settings panel
-var currentValue = GM_config.fields['fieldId'].toValue();
+var currentValue = GM_config.get('fieldId', true);
 ```
-These values could possibly be different if the user has modified the value but not yet saved the settings. Remember that this will ONLY work when the setting panel IS OPEN, otherwise `toValue()` will return `null`.
+These values could possibly be different if the user has modified the value but not yet saved the settings. If the settings panel isn't open then second call to `get()` is identical to the first.
