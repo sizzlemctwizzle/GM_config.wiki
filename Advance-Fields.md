@@ -38,20 +38,26 @@ GM_config.init(
   'events': 
   {
     'init': function() {
-      // Setting "value" won't have any effect once the config panel is open
-      GM_config.fields['customCSS'].value = GM_config.fields['validCSS'].value;
+      // Set the value of the dummy field to the saved value
+      GM_config.set('customCSS', GM_config.get('validCSS'));
     },
-    'open': function(doc) { 
+    'open': function(doc) {
+      // Use a listener to update the hidden field when the dummy field passes validation
       GM_config.fields['customCSS'].node.addEventListener('change', function () {
-        // toValue() will get you the current value of any field in the open panel
-        var customCSS = GM_config.fields['customCSS'].toValue();
+        // get the current value of the visible field
+        var customCSS = GM_config.get('customCSS', true);
 
         // Only save valid CSS
         if (/\w+\s*\{\s*\w+\s*:\s*\w+[\s|\S]*\}/.test(customCSS)) {
-          // In a hidden field, "node" is the input element
-          GM_config.fields['validCSS'].node.value = customCSS;
-        } else alert('CSS is invalid!');
+          GM_config.set('validCSS', customCSS);
+        }
       }, false);
+    },
+    'save': function(forgotten) {
+      // If the values don't match then customCSS wasn't valid
+      if (GM_config.isOpen && forgotten['customCSS'] !== GM_config.get('validCSS')) {
+        alert('CSS is invalid!');
+      }
     }
   }
 });
