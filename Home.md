@@ -165,5 +165,3 @@ So why is this useful? Well currently the best example I have of utilizing this 
 
 ## In conclusion
 For real-world examples look at [one of the scripts](https://openuserjs.org/libs/sizzle/GM_config) that already use GM_config. My [unit test](https://openuserjs.org/scripts/sizzle/The_GM_config_Unit_Test) may also be of some help.
-
-Merry coding
