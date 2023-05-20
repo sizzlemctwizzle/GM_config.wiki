@@ -103,10 +103,10 @@ let gmc = new GM_config(
     }
   }
 });
-
+```
 ## Customizing GM_config
 Finally, the GUI that GM_config creates is very bare bones. This is intentional since I wanted to leave it up to my users to style things to their liking. Inspect the source of the GUI and you will notice that almost every element has a class and/or unique id. To apply a custom style when the GUI is open, just pass your CSS as a string to the init method just like you did with the title above.
-``` js
+```js
 let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
@@ -117,7 +117,7 @@ let gmc = new GM_config(
 
 ## Using an element instead of an iframe
 It is possible to use a block HTML element for displaying the configuration panel rather than using the standard iframe. Simply pass the element to init():
-``` js
+```js
 let frame = document.createElement('div');
 document.body.appendChild(frame);
 let gmc = new GM_config(
