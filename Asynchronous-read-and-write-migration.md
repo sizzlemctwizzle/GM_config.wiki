@@ -40,6 +40,7 @@ let gmc = new GM_config(
 ```
 
 ## Full impact
+There is a greater impact that may affect more advance usage:
 * `getValue`, `setValue`, `log`, `read`, `write`, `save`, and `init` are all asynchronous now (`open` was already asynchronous).
     * `setValue`, `log`, `write`, and `save` can be used like before in most cases.
     * `getValue`, `read`, and `init` are impacted the most.
