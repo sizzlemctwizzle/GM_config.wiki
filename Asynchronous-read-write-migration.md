@@ -2,7 +2,23 @@
 Reading values from storage and writing values to storage are now done asynchronously.
 
 ## General Impact
-Initialization is now done asynchronously, which means `get` needs to be moved into an event callback like `init`:
+Initialization is now done asynchronously, which means this will _no longer_ work:
+```js
+let gmc = new GM_config(
+{
+  'id': 'ThisConfig',
+  'fields': {
+    'val': {
+        'label': 'Value',
+        'type': 'text',
+    }
+  }
+});
+// initialization is not complete
+// value is not yet available
+let val = gmc.get('val');
+```
+Now `get` needs to be moved into an event callback like `init`:
 ```js
 let gmc = new GM_config(
 {
