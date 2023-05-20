@@ -24,7 +24,7 @@ let gmc = new GM_config(
 ```
 
 ## Full impact
-`getValue`, `setValue`, `log`, `read`, `write`, `save`, and `init` are all asynchronous now (`open` was already asynchronous). `setValue`, `log`, `write`, and `save` can be used like before in most cases. `getValue`, `read`, and `init` are impacted the most. But I consider `getValue`, `setValue`, `log`, `read`, and `write` to be internal so I don't count them as a breaking change. `save` and `init` are the official API functions that are effected by a breaking change, even though `save` won't be impacted in most usages. Although not async, `get` is impacted when used before `init` has finished.  I will update the wiki so that examples put effected code in either the `save` or `init` event callbacks.
+`getValue`, `setValue`, `log`, `read`, `write`, `save`, and `init` are all asynchronous now (`open` was already asynchronous). `setValue`, `log`, `write`, and `save` can be used like before in most cases. `getValue`, `read`, and `init` are impacted the most. But I consider `getValue`, `setValue`, `log`, `read`, and `write` to be internal so I don't count them as a breaking change. `save` and `init` are the official API functions that are affected by a breaking change, even though `save` won't be impacted in most usages. Although not async, `get` is impacted when used before `init` has finished.
 
 The async execution paths are: `init` -> `read` -> `getValue` and `save` -> `write` -> `setValue`
 
