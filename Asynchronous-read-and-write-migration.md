@@ -46,7 +46,7 @@ There is a greater impact that may affect more advance usage:
     * `getValue`, `read`, and `init` are impacted the most.
     * I consider `getValue`, `setValue`, `log`, `read`, and `write` to be internal so I don't count them as a breaking change.
 * `save` and `init` are the official API functions that are affected by a breaking change, even though `save` won't be impacted in most usages.
-* Although not async, `get` is impacted when used before `init` has finished.
+* Although not asynchronous, `get` fails when used before `init` has finished.
 
 The async execution paths are: `init` -> `read` -> `getValue` and `save` -> `write` -> `setValue`. Both `getValue` and `setValue` use a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), whereas `read` and `write` use callback functions (last argument).
 
