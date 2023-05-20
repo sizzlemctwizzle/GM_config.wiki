@@ -26,7 +26,7 @@ The basic concept of GM_config revolves around the concept of [["fields"|Fields]
   'default': 'Sizzle McTwizzle' // Default value if user doesn't change it
 }
 ```
-All I have to do is pass this JSON to the GM_config.init function:
+All I have to do is pass this JSON to the GM_config constructor:
 ``` js
 let gmc = new GM_config(
 {
