@@ -4,11 +4,11 @@ This page details more complex field usage, including implementing your own [[cu
 
 You can actually remove a field from the config panel when it's open (if its value was changed it won't be saved):
 ``` js
-GM_config.fields['fieldId'].remove();
+configInstance.fields['fieldId'].remove();
 ```
 You can also change the value of a field when the config panel is open the same way you would when it's closed:
 ``` js
-GM_config.set('fieldId', 'Some value');
+configInstance.set('fieldId', 'Some value');
 ```
 
 ## Prevent a field's value from being saved
@@ -17,7 +17,7 @@ You may want to achieve some type of advanced behavior using a combination of ex
 
 To accomplish this you set the "save" property on the text field to ``false``. This means that this field is purely visual, but its value won't be saved if altered. You can then attach an [onchange event](http://www.w3schools.com/jsref/event_onchange.asp) listener to this field in the [[onOpen callback|Event-Callbacks#onopendocument-window-frame]] function. Your listener could then validate the field and if it's valid set a hidden field's value, which will be saved. Here is the code for this:
 ``` js
-GM_config.init(
+let configInstance = GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -39,11 +39,11 @@ GM_config.init(
   {
     'init': function() {
       // Set the value of the dummy field to the saved value
-      GM_config.set('customCSS', GM_config.get('validCSS'));
+      this.set('customCSS', GM_config.get('validCSS'));
     },
     'open': function(doc) {
       // Use a listener to update the hidden field when the dummy field passes validation
-      GM_config.fields['customCSS'].node.addEventListener('change', function () {
+      this.fields['customCSS'].node.addEventListener('change', function () {
         // get the current value of the visible field
         var customCSS = GM_config.get('customCSS', true);
 
@@ -55,7 +55,7 @@ GM_config.init(
     },
     'save': function(forgotten) {
       // If the values don't match then customCSS wasn't valid
-      if (GM_config.isOpen && forgotten['customCSS'] !== GM_config.get('validCSS')) {
+      if (this.isOpen && forgotten['customCSS'] !== this.get('validCSS')) {
         alert('CSS is invalid!');
       }
     }
@@ -66,101 +66,105 @@ GM_config.init(
 ### Store an unsaved value separately
 Sometimes you need to store a value separately from others managed by GM_config so you can get at it without having to call init(). The best example of this is providing translations of your settings panel. Here is an example of how to get this done: 
 ``` js
-// Retrieve language setting
-// Note: getValue(key, default) is a method that taps directly
-// into storage implementation that GM_config uses.
-// The difference is that GM_config serializes all
-// the data it manages and saves it as a single value
-// with GM_config.setValue(GM_config.id, data)
-var lang = GM_config.getValue('lang', 'en');
+(async () => {
+  // Retrieve language setting
+  // Note: getValue(key, default) is a method that taps directly
+  // into storage implementation that GM_config uses, which is async.
+  // The difference is that GM_config serializes all
+  // the data it manages and saves it as a single value
+  // with GM_config.setValue(this.id, data)
+  var lang = await GM_config.getValue('lang', 'en');
 
-// Fields in different languages
-// You could optimize this to avoid unnecessary repetition
-var langDefs = {
-  'en': // Fields in English
-  {
-    'lang':
+  // Fields in different languages
+  var langDefs = {
+    'en': // Fields in English
     {
-      'label': 'Choose Language',
-      'type': 'select',
-      'options': ['en', 'de'],
-      'save': false // This field's value will NOT be saved
-    }
-  },
-  'de': // Fields in German
-  {
-    'lang':
-    {
-      'label': 'Sprache wählen',
-      'type': 'select',
-      'options': ['en', 'de'],
-      'save': false // This field's value will NOT be saved
-    }
-  }
-};
-// Use field definitions for the stored language
-var fields = langDefs[lang];
-
-// The title for the settings panel in different languages
-var titles = {
-  'en': 'Translations Dialog',
-  'de': 'Übersetzungen Dialog'
-};
-var title = titles[lang];
-
-// Translations for the buttons and reset link
-var saveButton = {'en': 'Save', 'de': 'Speichern'};
-var closeButton = {'en': 'Close', 'de': 'Schließen'};
-var resetLink = {
-  'en': 'Reset fields to default values', 
-  'de': 'Felder zurücksetzen auf Standardwerte'
-};
-
-GM_config.init(
-{
-  'id': 'MyConfig', // The id used for this instance of GM_config
-  'title': title,
-  'fields': fields, // Fields object
-  'events':
-  {
-    'init': function() 
-    {
-      // You must manually set an unsaved value
-      GM_config.fields['lang'].value = lang; 
+      'lang':
+      {
+        'label': 'Choose Language',
+        'type': 'select',
+        'options': ['en', 'de'],
+        'save': false // This field's value will NOT be saved
+      }
     },
-    'open': function (doc) {
-      // translate the buttons
-      var config = this;
-      doc.getElementById(config.id + '_saveBtn').textContent = saveButton[lang];
-      doc.getElementById(config.id + '_closeBtn').textContent = closeButton[lang];
-      doc.getElementById(config.id + '_resetLink').textContent = resetLink[lang];
-    },
-    'save': function(values) { // All unsaved values are passed to save
-      for (var id in values) {
-        if (id == 'lang' && values[id] != lang) {
-          lang = values[id];
+    'de': // Fields in German
+    {
+      'lang':
+      {
+        'label': 'Sprache wählen',
+        'type': 'select',
+        'options': ['en', 'de'],
+        'save': false // This field's value will NOT be saved
+      }
+    }
+  };
 
-          // Use field definitions for the chosen language
-          fields = langDefs[lang];
-          GM_config.fields['lang'].value = lang;
+  // Use field definitions for the stored language
+  var fields = langDefs[lang];
 
-          // Use the title for the chosen language
-          title = titles[lang];
+  // The title for the settings panel in different languages
+  var titles = {
+    'en': 'Translations Dialog',
+    'de': 'Übersetzungen Dialog'
+  };
+  var title = titles[lang];
 
-          // Re-initialize GM_config for the language change
-          GM_config.init({ 'id': 'MyConfig', title: title, 'fields': fields });
+  // Translations for the buttons and reset link
+  var saveButton = {'en': 'Save', 'de': 'Speichern'};
+  var closeButton = {'en': 'Close', 'de': 'Schließen'};
+  var resetLink = {
+    'en': 'Reset fields to default values',
+    'de': 'Felder zurücksetzen auf Standardwerte'
+  };
 
-          // Refresh the config panel for the new language change
-          GM_config.close();
-          GM_config.open();
+  var gmc_trans = new GM_configStruct(
+  {
+    'id': 'GM_config_trans', // The id used for this instance of GM_config
+    'title': title,
+    'fields': fields, // Fields object
+    'events':
+    {
+      'init': function()
+      {
+        // You must manually set an unsaved value
+        this.fields['lang'].value = lang;
+        this.open();
+      },
+      'open': function (doc) {
+        // translate the buttons
+        var config = this;
+        doc.getElementById(config.id + '_saveBtn').textContent = saveButton[lang];
+        doc.getElementById(config.id + '_closeBtn').textContent = closeButton[lang];
+        doc.getElementById(config.id + '_resetLink').textContent = resetLink[lang];
+      },
+      'save': function(values) { // All unsaved values are passed to save
+        for (var i in values) {
+          if (i == 'lang' && values[i] != lang) {
+            var config = this;
+            lang = values[i];
 
-          // Save the chosen language for next time
-          GM_config.setValue('lang', lang);
+            // Use field definitions for the chosen language
+            fields = langDefs[lang];
+            config.fields['lang'].value = lang;
+
+            // Use the title for the chose language
+            title = titles[lang];
+
+            // Re-initialize GM_config for the language change
+            config.init({ 'id': config.id, title: title, 'fields': fields });
+
+            // Refresh the config panel for the new language change
+            config.close();
+            config.open();
+
+            // Save the chosen language for next time
+            config.setValue('lang', lang);
+          }
         }
       }
     }
-  }
-});
+  });
+})();
 ```
 This code will actually translate the config panel immediately if the selected language is changed and saved (other values that have been modified will be saved as well), rather than requiring a page refresh. GM_config can be a very powerful tool, provided you know what you're doing.
 ## Custom field types
