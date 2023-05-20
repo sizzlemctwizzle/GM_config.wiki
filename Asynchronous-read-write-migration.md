@@ -1,0 +1,31 @@
+# Intro
+Reading values from storage and writing values to storage are now done asynchronously.
+
+# General Impact
+Initialization is now done asynchronously, which means `get` needs to be moved into an event callback like `init`:
+```js
+let gmc = new GM_config(
+{
+  'id': 'ThisConfig',
+  'fields': {
+    'val': {
+        'label': 'Value',
+        'type': 'text',
+    }
+  },
+  'events': {
+    'init': {
+      // initialization complete
+      // value is now available
+      let val = this.get('val');
+    }
+  }
+});
+```
+
+# Full impact
+`getValue`, `setValue`, `log`, `read`, `write`, `save`, and `init` are all asynchronous now (`open` was already asynchronous). `setValue`, `log`, `write`, and `save` can be used like before in most cases. `getValue`, `read`, and `init` are impacted the most. But I consider `getValue`, `setValue`, `log`, `read`, and `write` to be internal so I don't count them as a breaking change. `save` and `init` are the official API functions that are effected by a breaking change, even though `save` won't be impacted in most usages. Although not async, `get` is impacted when used before `init` has finished.  I will update the wiki so that examples put effected code in either the `save` or `init` event callbacks.
+
+The async execution paths are: `init` -> `read` -> `getValue` and `save` -> `write` -> `setValue`
+
+**Note:** `init` refers to initialization that can be reach via: `GM_config.init`, `GM_config`, `new GM_config`, `GM_configStruct`, `new GM_configStruct` , `configInstance.init` 
