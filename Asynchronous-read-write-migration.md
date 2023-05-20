@@ -2,7 +2,7 @@
 Reading values from storage and writing values to storage are now done asynchronously.
 
 ## General Impact
-Initialization is now done asynchronously, which means this will _no longer_ work:
+Initialization is now done asynchronously, which means this will **_no longer_** work:
 ```js
 let gmc = new GM_config(
 {
