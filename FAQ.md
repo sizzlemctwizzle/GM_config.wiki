@@ -23,10 +23,17 @@ Yes, the frame (or outermost element of the settings panel) has a style attribut
 ### How do I get the value of a field while the settings panel is open?
 Getting the value of a field in the settings panel is actually easy (by design):
 ``` js
-// getting the saved value
-var savedValue = GM_config.get('fieldId');
+let gmc = new GM_config(
+{
+...
+  'events': {
+    'open': {
+      // getting the saved value
+      let savedValue = GM_config.get('fieldId');
 
-// getting the value in the settings panel
-var currentValue = GM_config.get('fieldId', true);
+      // getting the value in the settings panel
+      var currentValue = GM_config.get('fieldId', true);
+    }
+...
 ```
 These values could possibly be different if the user has modified the value but not yet saved the settings. If the settings panel isn't open then second call to `get()` is identical to the first.
