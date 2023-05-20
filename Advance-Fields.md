@@ -171,7 +171,7 @@ This code will actually translate the config panel immediately if the selected l
 
 GM_config only provides support for graphical input of some basic datatypes. It may not be able to meet all your needs out of the box. You can create you own custom field types and have GM_config store your data along-side all the other fields. To do this you need to provide a default value for the type along with three functions (toNode, toValue, reset) that allow GM_config to handle the custom type. These custom functions replace the default methods on the field object, so you will have access to the same instance variables as the default methods ([check](https://github.com/sizzlemctwizzle/GM_config/blob/master/gm_config.js) the GM_configField constructor for details). Here is some code that implements a field for entering dates:
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig',
   'fields': 
