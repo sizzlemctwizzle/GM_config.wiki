@@ -13,7 +13,7 @@ Each of these field types (text, int, float) use an input element with a type of
 ### text
 The default value for the "text" field type is an empty string.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -32,7 +32,7 @@ GM_config.init(
 ### int
 The default value for the "int" field type is zero.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -51,7 +51,7 @@ GM_config.init(
 ### float
 The default value for the "float" field type is zero.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -69,7 +69,7 @@ GM_config.init(
 ## checkbox
 This type of field is stored as a boolean value and is displayed as an input element with a type of "checkbox". The default is false.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -87,7 +87,7 @@ GM_config.init(
 ## select
 This type of field is stored as a string and displayed using a dropdown box (a select element with child option elements). The default value is the first option provided in the field definition.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -106,7 +106,7 @@ GM_config.init(
 ## radio
 This type of field is stored as a string and displayed using a series of radio elements. The default value is the first option provided in the field definition.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -135,7 +135,7 @@ Alternatively, you can use a "labelPos" property to set the radio labels to the 
 ## textarea
 This type of field uses a textarea element and its default value is an empty string. Be careful when using this field type because all settings are converted to a JSON string when saved, so too much text entered in this field might cause a slow-down when reading and saving values. Also, when localStorage is used, there is a size limit on the amount of data that can be stored. I recommend adding an onchanged listener to this field to enforce a maximum length of input (or making this an unsaved field and [[storing the value separately|Fields#store-an-unsaved-value-separately]]).
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -153,7 +153,7 @@ GM_config.init(
 ## hidden
 This field is stored as a string, will not be seen by the user, and uses an input element with a type of "hidden". The default value is an empty string. There is no label for this field.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -170,7 +170,7 @@ GM_config.init(
 ## button
 This field is used to create a clickable button and uses an input element with a type of "button". There is no value stored for this field.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
@@ -191,7 +191,7 @@ GM_config.init(
 ## Sections
 The GM_config panel can optionally be divided into sections. Simply add a "section" property (which can be a string or a DOM element) to any field  and it, and any fields following it, will be placed into a new section. Each section has a header, and for convenience, each section is put in a dedicated block element (some people have used this to make sections collapsible). The section property can take a one or a two element array (or just a single string or DOM element), in which the first element will be used as the heading and the second element will be used as a subheading.
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'fields': // Fields object
