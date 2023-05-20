@@ -1,10 +1,10 @@
 ## About Events
 In order to make it easier for others to add complex features, GM_config provides several events for which you can register callback functions. This page lists information about when these functions will be called, along with why they might be useful.
 
-### Passing to init()
-You can pass the callback functions to GM_config.init():
+### Passing to constructor
+You can pass the callback functions the constructor:
 ``` js
-GM_config.init(
+let gmc = new GM_config(
 {
   'id': 'MyConfig', // The id used for this instance of GM_config
   'title': 'Script Settings', // Panel Title
