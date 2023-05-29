@@ -24,7 +24,7 @@ let gmc = new GM_config(
 {
   'id': 'MyConfig',
 ...
-  'frameStyle': '' // whatever you want
+  'frameStyle': '', // whatever you want
 ...
 ```
 
