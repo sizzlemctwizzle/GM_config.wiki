@@ -38,6 +38,28 @@ let gmc = new GM_config(
   }
 });
 ```
+Another way to write this is:
+```js
+let gmc = new GM_config(
+{
+  'id': 'ThisConfig',
+  'fields': {
+    'val': {
+        'label': 'Value',
+        'type': 'text',
+    },
+    'events': {
+        'init': onInit
+    }
+  }
+});
+
+function onInit() {
+    // initialization complete
+    // value is now available
+    let val = gmc.get('val');
+}
+```
 
 ## Full impact
 There is a greater impact that may affect more advance usage:
