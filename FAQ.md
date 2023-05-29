@@ -18,7 +18,15 @@ Historically initialization of GM_config was done by passing settings (title, cs
 
 ### How do I change the style of the frame?
 
-Yes, the frame (or outermost element of the settings panel) has a style attribute you will likely want to fiddle with. You need to modify the frame once the settings panel has been fully created (or open), since this is when that attribute is set. In an [[onOpen|Event-Callbacks#onopendocument-window-frame]] [[callback function|Event-Callbacks#passing-to-init]] use `GM_config.frame.setAttribute('style', /* what ever you like */ '');`
+Yes, the frame (or outermost element of the settings panel) has a style attribute you will likely want to fiddle with:
+``` js
+let gmc = new GM_config(
+{
+  'id': 'MyConfig',
+...
+  'frameStyle': '' // whatever you want
+...
+```
 
 ### How do I get the value of a field while the settings panel is open?
 Getting the value of a field in the settings panel is actually easy (by design):
