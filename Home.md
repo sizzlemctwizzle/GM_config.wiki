@@ -12,6 +12,8 @@ To include GM_config in a script use an [@require](http://wiki.greasespot.net/Me
 // @name               Script Name
 // @namespace          Script Namespace
 // @require            https://openuserjs.org/src/libs/sizzle/GM_config.js
+// @grant              GM_getValue
+// @grant              GM_setValue
 // @grant              GM.getValue
 // @grant              GM.setValue
 // ==/UserScript==
