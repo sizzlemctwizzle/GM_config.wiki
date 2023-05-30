@@ -1,5 +1,16 @@
 # Intro
-Both reading values from storage and writing values to storage are now done asynchronously.
+As a direct result of supporting the [Greasemonkey 4+ APIs](https://www.greasespot.net/2017/09/greasemonkey-4-for-script-authors.html), both reading values from storage and writing values to storage are now done asynchronously.
+
+Remember to use the proper `@grant` lines in the your script metadata:
+``` js
+// ==UserScript==
+// @name               Script Name
+// @namespace          Script Namespace
+// @require            https://openuserjs.org/src/libs/sizzle/GM_config.js
+// @grant              GM.getValue
+// @grant              GM.setValue
+// ==/UserScript==
+```
 
 ## General Impact
 Initialization is now done asynchronously, which means this will **_no longer_** work:
