@@ -7,6 +7,11 @@ Remember to use the proper `@grant` lines in the your script metadata:
 // @name               Script Name
 // @namespace          Script Namespace
 // @require            https://openuserjs.org/src/libs/sizzle/GM_config.js
+//
+// Legacy GM3 support
+// @grant              GM_getValue
+// @grant              GM_setValue
+// Current GM4 support
 // @grant              GM.getValue
 // @grant              GM.setValue
 // ==/UserScript==
