@@ -78,6 +78,8 @@ function onInit() {
 ```
 
 ## Full impact
+**Most users can just skip this section.**
+
 There is a greater impact that may affect more advance usage:
 * `getValue`, `setValue`, `log`, `read`, `write`, `save`, and `init` are all asynchronous now (`open` was already asynchronous).
     * `setValue`, `log`, `write`, and `save` can be used like before in most cases.
