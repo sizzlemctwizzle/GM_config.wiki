@@ -1,7 +1,7 @@
 # Intro
-As a direct result of supporting the [Greasemonkey 4+ APIs](https://www.greasespot.net/2017/09/greasemonkey-4-for-script-authors.html), both reading values from storage and writing values to storage are now done asynchronously.
+As a direct result of supporting the [Greasemonkey 4+ APIs](https://www.greasespot.net/2017/09/greasemonkey-4-for-script-authors.html), both reading values from storage and writing values to storage are now done asynchronously. Why did your script seem to working just fine in Greasemonkey? GM_config had been falling back to `localStorage` in Greasemonkey since version 4, for almost 6 years, so it wouldn't _seem_ like there was an impact.
 
-Remember to use the proper `@grant` lines in the your script metadata:
+Firstly, remember to use the proper `@grant` lines in the your script metadata:
 ``` js
 // ==UserScript==
 // @name               Script Name
