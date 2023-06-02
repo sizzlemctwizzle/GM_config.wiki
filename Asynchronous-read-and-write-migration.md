@@ -76,7 +76,7 @@ function onInit() {
     let val = gmc.get('val');
 }
 ```
-This breaking change was unavoidable.
+This breaking change was **unavoidable**.
 
 ## Full Impact
 **This section covers impact on advance usage. Most users can just skip this.**
