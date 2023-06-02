@@ -77,7 +77,7 @@ function onInit() {
 }
 ```
 
-## Full impact
+## Full Impact
 **This section covers impact on advance usage. Most users can just skip this.**
 
 There is a greater impact that may affect more advance usage:
