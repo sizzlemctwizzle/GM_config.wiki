@@ -18,6 +18,8 @@ Firstly, remember to use the proper `@grant` lines in the your script metadata:
 ```
 
 ## General Impact
+**Note:** _Code examples use initialization via the constructor, but `GM_config.init` is still fully supported._
+
 Initialization is now done asynchronously, which means this will **_no longer_** work:
 ```js
 let gmc = new GM_config(
