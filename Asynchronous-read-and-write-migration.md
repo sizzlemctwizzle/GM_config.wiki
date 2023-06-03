@@ -34,7 +34,7 @@ let gmc = new GM_config(
 // value is not yet available
 let val = gmc.get('val');
 ```
-Now `get` needs to be moved into an event callback like `init`:
+Now `get` needs to be moved into the `init` event callback function:
 ```js
 let gmc = new GM_config(
 {
