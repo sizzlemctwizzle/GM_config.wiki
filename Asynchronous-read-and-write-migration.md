@@ -26,7 +26,7 @@ let gmc = new GM_config(
   'fields': {
     'val': {
         'label': 'Value',
-        'type': 'text',
+        'type': 'text'
     }
   }
 });
@@ -62,7 +62,7 @@ let gmc = new GM_config(
   'fields': {
     'val': {
         'label': 'Value',
-        'type': 'text',
+        'type': 'text'
     },
     'events': {
         'init': onInit
