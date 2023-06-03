@@ -85,6 +85,7 @@ let onInit = function() {
   // value is now available
   let val = gmc.get('val');
 };
+
 let gmc = new GM_config(
 {
   'id': 'ThisConfig',
