@@ -80,7 +80,7 @@ function onInit() {
 ```
 And finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise):
 ``` js
-let onInit = new Promise((resolve) => resolve());
+let onInit = new Promise(resolve => resolve());
 let gmc = new GM_config(
 {
   'id': 'ThisConfig',
