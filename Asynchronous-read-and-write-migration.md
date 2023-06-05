@@ -78,28 +78,28 @@ function onInit() {
   let val = gmc.get('val');
 }
 ```
-Finally, using `this`:
+Finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise):
 ``` js
-let onInit = function () {
-  let gmc = this;
-
-  // initialization complete
-  // value is now available
-  let val = gmc.get('val');
-};
-
+let init = new Promise(resolve => resolve());
+let onInit = () => init;
 let gmc = new GM_config(
 {
   'id': 'ThisConfig',
   'fields': {
     'val': {
-      'label': 'Value',
-      'type': 'text'
+        'label': 'Value',
+        'type': 'text'
     }
   },
   'events': {
     'init': onInit
   }
+});
+
+init.then(() => {
+  // initialization complete
+  // value is now available
+  let val = gmc.get('val');
 });
 ```
 
