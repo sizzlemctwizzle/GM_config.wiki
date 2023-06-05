@@ -78,7 +78,7 @@ function onInit() {
   let val = gmc.get('val');
 }
 ```
-Finally, using `this` for context independent callback:
+Finally, using `this`:
 ``` js
 let onInit = function () {
   let gmc = this;
