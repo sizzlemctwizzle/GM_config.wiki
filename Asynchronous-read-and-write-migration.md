@@ -78,6 +78,30 @@ function onInit() {
   let val = gmc.get('val');
 }
 ```
+Finally, using `this`:
+``` js
+let onInit = function () {
+  let gmc = this;
+
+  // initialization complete
+  // value is now available
+  let val = gmc.get('val');
+};
+
+let gmc = new GM_config(
+{
+  'id': 'ThisConfig',
+  'fields': {
+    'val': {
+        'label': 'Value',
+        'type': 'text'
+    }
+  },
+  'events': {
+    'init': onInit
+  }
+});
+```
 
 ## Full Impact
 **This section covers impact on advance usage. Most users can just skip this.**
