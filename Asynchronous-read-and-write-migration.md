@@ -27,8 +27,8 @@ let gmc = new GM_config(
   'id': 'ThisConfig',
   'fields': {
     'val': {
-        'label': 'Value',
-        'type': 'text'
+      'label': 'Value',
+      'type': 'text'
     }
   }
 });
@@ -43,8 +43,8 @@ let gmc = new GM_config(
   'id': 'ThisConfig',
   'fields': {
     'val': {
-        'label': 'Value',
-        'type': 'text'
+      'label': 'Value',
+      'type': 'text'
     }
   },
   'events': {
@@ -63,8 +63,8 @@ let gmc = new GM_config(
   'id': 'ThisConfig',
   'fields': {
     'val': {
-        'label': 'Value',
-        'type': 'text'
+      'label': 'Value',
+      'type': 'text'
     }
   },
   'events': {
@@ -93,8 +93,8 @@ let gmc = new GM_config(
   'id': 'ThisConfig',
   'fields': {
     'val': {
-        'label': 'Value',
-        'type': 'text'
+      'label': 'Value',
+      'type': 'text'
     }
   },
   'events': {
