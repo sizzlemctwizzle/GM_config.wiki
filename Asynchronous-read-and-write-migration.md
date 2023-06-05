@@ -78,28 +78,6 @@ function onInit() {
     let val = gmc.get('val');
 }
 ```
-And finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise):
-``` js
-let init = new Promise(resolve => resolve());
-let gmc = new GM_config(
-{
-  'id': 'ThisConfig',
-  'fields': {
-    'val': {
-        'label': 'Value',
-        'type': 'text'
-    }
-  },
-  'events': {
-    'init': init
-  }
-});
-init.then(() => {
-  // initialization complete
-  // value is now available
-  let val = gmc.get('val');
-});
-```
 
 ## Full Impact
 **This section covers impact on advance usage. Most users can just skip this.**
