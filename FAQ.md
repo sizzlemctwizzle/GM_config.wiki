@@ -16,9 +16,23 @@ I love the idea of someone creating a library that extends GM_config to do compl
 
 Historically initialization of GM_config was done by passing settings (title, css, fields, event callbacks) directly to init() as arguments and then GM_config would try to figure out what everything was, like trying to detect the difference between a title and css (which are both strings). Not the best way to do things I'll admit. When I decided to make initialization done using JSON, to maintain backwards compatibility, I needed a way to differentiate the new JSON settings object from the fields JSON object of the old style. I decided to use "id" because it would kill two birds with one stone. It encourages users to set their own unique "id" for their instance, which is important if two scripts use GM_config on the same page (because of style rules) and even more important if localStorage is used to store values (since the two scripts would overwrite each other's stored values).
 
+### How do I get rid of the default style?
+
+Want to style the frame from scratch? Clear out the default style:
+``` js
+let gmc = new GM_config(
+{
+...
+  'events': {
+    'init': {
+      gmc.css.basic = '';
+    }
+...
+```
+
 ### How do I change the style of the frame?
 
-Yes, the frame (or outermost element of the settings panel) has a style attribute you will likely want to fiddle with:
+Yes, the frame (or outermost element of the settings panel) has a style attribute you may want to change:
 ``` js
 let gmc = new GM_config(
 {
@@ -37,10 +51,10 @@ let gmc = new GM_config(
   'events': {
     'open': {
       // getting the saved value
-      let savedValue = GM_config.get('fieldId');
+      let savedValue = gmc.get('fieldId');
 
       // getting the value in the settings panel
-      var currentValue = GM_config.get('fieldId', true);
+      var currentValue = gmc.get('fieldId', true);
     }
 ...
 ```
