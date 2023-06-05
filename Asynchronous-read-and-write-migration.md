@@ -65,17 +65,17 @@ let gmc = new GM_config(
     'val': {
         'label': 'Value',
         'type': 'text'
-    },
-    'events': {
-        'init': onInit
     }
+  },
+  'events': {
+    'init': onInit
   }
 });
 
 function onInit() {
-    // initialization complete
-    // value is now available
-    let val = gmc.get('val');
+  // initialization complete
+  // value is now available
+  let val = gmc.get('val');
 }
 ```
 
