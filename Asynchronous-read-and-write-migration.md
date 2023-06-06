@@ -78,14 +78,18 @@ function onInit() {
   let val = gmc.get('val');
 }
 ```
-Finally, using `this`:
-``` js
-let onInit = function () {
-  let gmc = this;
-
-  // initialization complete
-  // value is now available
-  let val = gmc.get('val');
+Finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise):
+```js
+let onInit = function (config) {
+  return new Promise(resolve => {
+    let checkInit = () => {
+      setTimeout(() => {
+        if (config.isInit) resolve();
+        else checkInit();
+      }, 0);
+    };
+    checkInit();
+  });
 };
 
 let gmc = new GM_config(
@@ -96,10 +100,13 @@ let gmc = new GM_config(
       'label': 'Value',
       'type': 'text'
     }
-  },
-  'events': {
-    'init': onInit
   }
+});
+
+onInit(gmc).then(() => {
+  // initialization complete
+  // value is now available
+  let val = gmc.get('val');
 });
 ```
 
