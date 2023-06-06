@@ -80,12 +80,11 @@ function onInit() {
 ```
 Finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise):
 ```js
-let onInit = function (config) {
+let onInit = function (gmc) {
   return new Promise(resolve => {
-    let checkInit = () =>
-      setTimeout(() => config.isInit ?
-        resolve() : checkInit(), 0);
-    checkInit();
+    let isInit = () => setTimeout(() => 
+      gmc.isInit ? resolve() : isInit(), 0);
+    isInit();
   });
 };
 
