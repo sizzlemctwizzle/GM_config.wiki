@@ -83,7 +83,8 @@ Finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaSc
 let onInit = function (config) {
   return new Promise(resolve => {
     let checkInit = () =>
-      setTimeout(() => config.isInit ? resolve() : checkInit(), 0);
+      setTimeout(() => config.isInit ?
+        resolve() : checkInit(), 0);
     checkInit();
   });
 };
