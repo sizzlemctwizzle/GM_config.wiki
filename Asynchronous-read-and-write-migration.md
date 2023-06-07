@@ -100,6 +100,8 @@ let gmc = new GM_config(
     }
   }
 });
+
+// Generate Promise
 let init = onInit(gmc);
 
 // Break up get() calls
