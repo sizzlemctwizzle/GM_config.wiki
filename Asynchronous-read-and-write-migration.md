@@ -101,7 +101,7 @@ let gmc = new GM_config(
   }
 });
 
-// Generate Promise
+// Generate a Promise
 let init = onInit(gmc);
 
 // Break up get() calls
