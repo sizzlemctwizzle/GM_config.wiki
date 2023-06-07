@@ -96,9 +96,9 @@ let gmc = new GM_config(
 });
 
 // Promise resolves when initialization completes
-let onInit = gmc => new Promise(resolve => {
+let onInit = config => new Promise(resolve => {
   let isInit = () => setTimeout(() => 
-    gmc.isInit ? resolve() : isInit(), 0);
+    config.isInit ? resolve() : isInit(), 0);
   isInit();
 });
 
