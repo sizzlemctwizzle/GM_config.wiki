@@ -1,7 +1,3 @@
-### Isn't there another (legacy) version of GM_config?
-
-Yes, there is [a derivative](https://openuserjs.org/scripts/JoeSimmons/GM_config). I'm one of the co-creators of GM_config and the other is [Joe Simmons](https://openuserjs.org/users/JoeSimmons). In the beginning we passed code snippets back and forth using pastebin and Joe eventually hosted a testers and creators version of the code on userscripts.org (now offline). In an attempt to lighten the load on the site, it was decided to mirror the [official code on Google Code](https://code.google.com/p/gmconfig/). Eventually discovering git and GitHub, the official code was migrated to this repository and removed from Google Code. This wiki applies to the official version of GM_config located here. Some similarities may still exist, but the derivative is now incompatible.
-
 ### Why is GM_config so ugly?
 
 By design the style of GM_config is minimalistic. I'm the type of person who worries more about how something works than how it looks. Plus loading up GM_config with some fancy style rules would IMO encourage users to just leave things the way they are rather than trying to match the look of the site their user script runs on. By giving you something bare-bones, I inspire your inner code monkey to tinker with the panel the way you would a website. However, unlike many websites, everything in the settings panel has its own class or even a unique id. See the [[relevant section|Home#customizing-gm_config]] of the home page for more information on style customization.
@@ -11,10 +7,6 @@ By design the style of GM_config is minimalistic. I'm the type of person who wor
 When deciding to add a new feature I ask myself two questions: 1) Is this something that many users will need? 2) Can this be accomplished by a motivated user using currently available means?
 
 I love the idea of someone creating a library that extends GM_config to do complicated things that a few users might want.
-
-### Why do I need to pass GM_config an id?
-
-Historically initialization of GM_config was done by passing settings (title, css, fields, event callbacks) directly to init() as arguments and then GM_config would try to figure out what everything was, like trying to detect the difference between a title and css (which are both strings). Not the best way to do things I'll admit. When I decided to make initialization done using JSON, to maintain backwards compatibility, I needed a way to differentiate the new JSON settings object from the fields JSON object of the old style. I decided to use "id" because it would kill two birds with one stone. It encourages users to set their own unique "id" for their instance, which is important if two scripts use GM_config on the same page (because of style rules) and even more important if localStorage is used to store values (since the two scripts would overwrite each other's stored values).
 
 ### How do I get rid of the default style?
 
@@ -59,3 +51,11 @@ let gmc = new GM_config(
 ...
 ```
 These values could possibly be different if the user has modified the value but not yet saved the settings. If the settings panel isn't open then second call to `get()` is identical to the first.
+
+### Isn't there another (legacy) version of GM_config?
+
+Yes, there is [a derivative](https://openuserjs.org/scripts/JoeSimmons/GM_config). I'm one of the co-creators of GM_config and the other is [Joe Simmons](https://openuserjs.org/users/JoeSimmons). In the beginning we passed code snippets back and forth using pastebin and Joe eventually hosted a testers and creators version of the code on userscripts.org (now offline). In an attempt to lighten the load on the site, it was decided to mirror the [official code on Google Code](https://code.google.com/p/gmconfig/). Eventually discovering git and GitHub, the official code was migrated to this repository and removed from Google Code. This wiki applies to the official version of GM_config located here. Some similarities may still exist, but the derivative is now incompatible.
+
+### Why do I need to pass GM_config an id?
+
+Historically initialization of GM_config was done by passing settings (title, css, fields, event callbacks) directly to init() as arguments and then GM_config would try to figure out what everything was, like trying to detect the difference between a title and css (which are both strings). Not the best way to do things I'll admit. When I decided to make initialization done using JSON, to maintain backwards compatibility, I needed a way to differentiate the new JSON settings object from the fields JSON object of the old style. I decided to use "id" because it would kill two birds with one stone. It encourages users to set their own unique "id" for their instance, which is important if two scripts use GM_config on the same page (because of style rules) and even more important if localStorage is used to store values (since the two scripts would overwrite each other's stored values).
