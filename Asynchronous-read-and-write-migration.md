@@ -123,7 +123,7 @@ init.then(() => {
 <details>
   <summary><strong>This section covers impact on advance usage. Most users can just skip this.</strong></summary>
 
-### Impact on advance usage:
+### Potential impact on advance usage:
 * `getValue`, `setValue`, `log`, `read`, `write`, `save`, and `init` are all asynchronous now (`open` was already asynchronous).
     * `setValue`, `log`, `write`, and `save` can be used like before in most cases.
     * `getValue`, `read`, and `init` are impacted the most.
