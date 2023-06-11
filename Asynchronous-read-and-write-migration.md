@@ -120,9 +120,10 @@ init.then(() => {
 ```
 
 ## Full Impact
-**This section covers impact on advance usage. Most users can just skip this.**
+<details>
+  <summary><strong>This section covers impact on advance usage. Most users can just skip this.</strong></summary>
 
-There is a greater impact that may affect more advance usage:
+### Impact on advance usage:
 * `getValue`, `setValue`, `log`, `read`, `write`, `save`, and `init` are all asynchronous now (`open` was already asynchronous).
     * `setValue`, `log`, `write`, and `save` can be used like before in most cases.
     * `getValue`, `read`, and `init` are impacted the most.
@@ -132,4 +133,5 @@ There is a greater impact that may affect more advance usage:
 
 The async execution paths are: `init` -> `read` -> `getValue` and `save` -> `write` -> `setValue`. Both `getValue` and `setValue` use a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise), whereas `read` and `write` use callback functions (last argument).
 
-**Note:** `init` refers to initialization that can be reach via: `GM_config.init`, `GM_config`, `new GM_config`, `GM_configStruct`, `new GM_configStruct` , `configInstance.init` 
+**Note:** `init` refers to initialization that can be reach via: `GM_config.init`, `GM_config`, `new GM_config`, `GM_configStruct`, `new GM_configStruct` , `configInstance.init`
+</details>
