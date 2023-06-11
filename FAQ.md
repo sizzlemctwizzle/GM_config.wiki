@@ -1,4 +1,4 @@
-### Isn't there another version of GM_config on userscripts.org?
+### Isn't there another (legacy) version of GM_config?
 
 Yes, there is [a derivative](https://openuserjs.org/scripts/JoeSimmons/GM_config). I'm one of the co-creators of GM_config and the other is [Joe Simmons](https://openuserjs.org/users/JoeSimmons). In the beginning we passed code snippets back and forth using pastebin and Joe eventually hosted a testers and creators version of the code on userscripts.org (now offline). In an attempt to lighten the load on the site, it was decided to mirror the [official code on Google Code](https://code.google.com/p/gmconfig/). Eventually discovering git and GitHub, the official code was migrated to this repository and removed from Google Code. This wiki applies to the official version of GM_config located here. Some similarities may still exist, but the derivative is now incompatible.
 
@@ -10,7 +10,7 @@ By design the style of GM_config is minimalistic. I'm the type of person who wor
 
 When deciding to add a new feature I ask myself two questions: 1) Is this something that many users will need? 2) Can this be accomplished by a motivated user using currently available means?
 
-I love the idea of someone creating a library that extends GM_config to do complicated things that a few users might want, but I have yet to see something like this.
+I love the idea of someone creating a library that extends GM_config to do complicated things that a few users might want.
 
 ### Why do I need to pass GM_config an id?
 
