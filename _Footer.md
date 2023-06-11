@@ -1,1 +1,1 @@
-<h2 align="center">[[Home]]</p>
+<h3 align="center">[[Home]] | [[FAQ]]</p>
