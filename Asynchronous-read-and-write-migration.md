@@ -120,7 +120,7 @@ init.then(() => {
 ```
 
 <details>
-  <summary><strong>Extra Example:</strong> break up <code>get</code> calls without a promise</summary>
+  <summary><strong>Extra Example:</strong> break up <code>get</code> calls without a Promise</summary>
 
 ```js
 function Callbacks() {
