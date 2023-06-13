@@ -147,11 +147,11 @@ let gmc = new GM_config(
 {
   'id': 'ThisConfig',
   'fields': {
-    'val1': {
+    'val_1': {
       'label': 'Value 1',
       'type': 'text'
     },
-    'val2': {
+    'val_2': {
       'label': 'Value 2',
       'type': 'text'
     }
@@ -165,13 +165,13 @@ let gmc = new GM_config(
 onInit.add(() => {
   // initialization complete
   // value is now available
-  let val = gmc.get('val1');
+  let val = gmc.get('val_1');
 });
 
 onInit.add(() => {
   // initialization complete
   // value is now available
-  let val = gmc.get('val2');
+  let val = gmc.get('val_2');
 });
 ```
 
