@@ -170,7 +170,7 @@ onInit.add(() => {
 });
 ```
 
-<\ details>
+</details>
 ## Full Impact
 <details>
   <summary><strong>This section covers impact on advance usage. Most users can just skip this.</strong></summary>
