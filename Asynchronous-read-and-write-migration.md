@@ -123,6 +123,7 @@ init.then(() => {
   <summary><strong>Extra Example:</strong> break up <code>get</code> calls without a Promise</summary>
 
 ```js
+// Register multiple callbacks as a single callback function
 function Callbacks() {
   let run = function () {
     run.hasRun = true;
@@ -140,6 +141,7 @@ function Callbacks() {
   return run;
 }
 
+// Get a single callback function
 let onInit = new Callbacks();
 let gmc = new GM_config(
 {
