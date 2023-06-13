@@ -126,12 +126,16 @@ init.then(() => {
 function Callbacks() {
   let run = function () {
     run.hasRun = true;
-    run.callbacks.forEach(fn => (async () => fn())());
+    while (run.callbacks.length > 0) {
+      let fn = run.callbacks.shift();
+      (async () => fn())();
+    }
   };
   run.hasRun = false;
   run.callbacks = [];
   run.add = fn => {
-    run.hasRun ? (async () => fn())() : run.callbacks.push(fn);
+    run.callbacks.push(fn);
+    if (run.hasRun) run();
   };
   return run;
 }
