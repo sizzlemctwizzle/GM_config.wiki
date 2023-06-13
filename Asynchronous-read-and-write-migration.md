@@ -119,7 +119,8 @@ init.then(() => {
 });
 ```
 <details>
-  <summary><strong>Extra Example:</strong> break up `get` calls without a promise</summary>
+  <summary><strong>Extra Example:</strong> break up get() calls without a promise</summary>
+
 ```js
 function Callbacks() {
   let run = function () {
@@ -168,7 +169,8 @@ onInit.add(() => {
   console.log(val);
 });
 ```
-<details>
+
+<\ details>
 ## Full Impact
 <details>
   <summary><strong>This section covers impact on advance usage. Most users can just skip this.</strong></summary>
