@@ -118,59 +118,6 @@ init.then(() => {
   let val = gmc.get('val_2');
 });
 ```
-<details>
-  <summary><strong>Extra Example:</strong> break up get() calls without a promise</summary>
-
-```js
-function Callbacks() {
-  let run = function () {
-    run.callbacks.forEach(fn => (async () => fn())());
-    run.hasRun = true;
-  };
-  run.hasRun = false;
-  run.callbacks = [];
-  run.add = fn => {
-    run.hasRun ? (async () => fn())() : run.callbacks.push(fn);
-  };
-  return run;
-}
-
-let onInit = new Callbacks();
-let gmc = new GM_config(
-{
-  'id': 'ThisConfig',
-  'fields': {
-    'val1': {
-      'label': 'Value 1',
-      'type': 'text'
-    },
-    'val2': {
-      'label': 'Value 2',
-      'type': 'text'
-    }
-  },
-  'events': {
-    'init': onInit
-  }
-});
-
-// Break-up get() calls
-onInit.add(() => {
-  // initialization complete
-  // value is now available
-  let val = gmc.get('val1');
-  console.log(val);
-});
-
-onInit.add(() => {
-  // initialization complete
-  // value is now available
-  let val = gmc.get('val2');
-  console.log(val);
-});
-```
-
-</details>
 
 ## Full Impact
 <details>
