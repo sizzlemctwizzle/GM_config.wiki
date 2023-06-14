@@ -127,8 +127,8 @@ init.then(() => {
 function Callbacks() {
   let run = function () {
     run.hasRun = true;
-    while (run.callbacks.length > 0) {
-      let fn = run.callbacks.shift();
+    let fn = null;
+    while (fn = run.callbacks.shift()) {
       (async () => fn())();
     }
   };
