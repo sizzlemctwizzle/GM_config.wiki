@@ -140,8 +140,10 @@ function Callbacks() {
   };
   return run;
 }
+
 // Get a single callback function
 let onInit = new Callbacks();
+
 let gmc = new GM_config(
 {
   'id': 'ThisConfig',
@@ -159,6 +161,7 @@ let gmc = new GM_config(
     'init': onInit
   }
 });
+
 // Break-up get() calls
 onInit.add(() => {
   // initialization complete
