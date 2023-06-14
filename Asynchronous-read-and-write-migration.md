@@ -129,7 +129,7 @@ function Callbacks() {
     run.hasRun = true;
     let fn = null;
     while (fn = run.callbacks.shift()) {
-      setTimeout(fn);
+      (async () => fn())();
     }
   };
   run.hasRun = false;
