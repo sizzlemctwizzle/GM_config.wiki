@@ -168,6 +168,7 @@ onInit.add(() => {
   // value is now available
   let val = gmc.get('val_1');
 });
+
 onInit.add(() => {
   // initialization complete
   // value is now available
