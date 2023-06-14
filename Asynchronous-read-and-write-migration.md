@@ -119,6 +119,61 @@ init.then(() => {
 });
 ```
 
+<details>
+  <summary><strong>Extra Example:</strong> break up <code>get</code> calls without a Promise</summary>
+
+```js
+// Register multiple callbacks as a single callback function
+function Callbacks() {
+  let run = function () {
+    run.hasRun = true;
+    let fn = null;
+    while (fn = run.callbacks.shift()) {
+      (async () => fn())();
+    }
+  };
+  run.hasRun = false;
+  run.callbacks = [];
+  run.add = fn => {
+    run.callbacks.push(fn);
+    if (run.hasRun) run();
+  };
+  return run;
+}
+// Get a single callback function
+let onInit = new Callbacks();
+let gmc = new GM_config(
+{
+  'id': 'ThisConfig',
+  'fields': {
+    'val_1': {
+      'label': 'Value 1',
+      'type': 'text'
+    },
+    'val_2': {
+      'label': 'Value 2',
+      'type': 'text'
+    }
+  },
+  'events': {
+    'init': onInit
+  }
+});
+// Break-up get() calls
+onInit.add(() => {
+  // initialization complete
+  // value is now available
+  let val = gmc.get('val_1');
+});
+onInit.add(() => {
+  // initialization complete
+  // value is now available
+  let val = gmc.get('val_2');
+});
+```
+
+</details>
+
 ## Full Impact
 <details>
   <summary><strong>This section covers impact on advance usage. Most users can just skip this.</strong></summary><br />
