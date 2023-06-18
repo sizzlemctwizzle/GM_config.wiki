@@ -140,6 +140,7 @@ function Callbacks() {
   };
   return run;
 }
+
 // Get a single callback function
 let onInit = new Callbacks();
 
