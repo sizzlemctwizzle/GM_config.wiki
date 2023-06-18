@@ -126,16 +126,16 @@ init.then(() => {
 // Register multiple callbacks as a single callback function
 function Callbacks() {
   let hasRun = false;
-  let callbacks = [];
+  let runables = [];
   let run = function () {
     hasRun = true;
-    for (let fn = callbacks.shift(); !!fn;
-         fn = callbacks.shift()) {
+    for (let fn = runables.shift(); !!fn;
+         fn = runables.shift()) {
       (async () => fn())();
     }
   };
   run.add = fn => {
-    callbacks.push(fn);
+    runables.push(fn);
     if (hasRun) run();
   };
   return run;
