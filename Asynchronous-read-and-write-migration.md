@@ -125,22 +125,21 @@ init.then(() => {
 ```js
 // Register multiple callbacks as a single callback function
 function Callbacks() {
+  let hasRun = false;
+  let callbacks = [];
   let run = function () {
-    run.hasRun = true;
-    let fn = null;
-    while (fn = run.callbacks.shift()) {
+    hasRun = true;
+    for (let fn = callbacks.shift(); !!fn;
+         fn = callbacks.shift()) {
       (async () => fn())();
     }
   };
-  run.hasRun = false;
-  run.callbacks = [];
   run.add = fn => {
-    run.callbacks.push(fn);
-    if (run.hasRun) run();
+    callbacks.push(fn);
+    if (hasRun) run();
   };
   return run;
 }
-
 // Get a single callback function
 let onInit = new Callbacks();
 
