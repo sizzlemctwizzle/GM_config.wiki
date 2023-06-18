@@ -131,7 +131,7 @@ function Callbacks() {
     hasRun = true;
     for (let fn = runables.shift(); !!fn;
          fn = runables.shift()) {
-      (async () => fn())();
+      setTimeout(fn);
     }
   };
   run.add = fn => {
