@@ -127,12 +127,11 @@ init.then(() => {
 function Callbacks() {
   let hasRun = false;
   let runables = [];
+  let next = () => runables.shift();
   let run = function () {
     hasRun = true;
-    for (let fn = runables.shift(); !!fn;
-         fn = runables.shift()) {
+    for (let fn = next(); !!fn; fn = next())
       setTimeout(fn);
-    }
   };
   run.add = fn => {
     runables.push(fn);
