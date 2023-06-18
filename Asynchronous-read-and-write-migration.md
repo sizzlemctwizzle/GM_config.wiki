@@ -56,7 +56,10 @@ let gmc = new GM_config(
   }
 });
 ```
-Another way to write this is:
+
+<details>
+  <summary><strong>Here's another way to write this</strong></summary>
+
 ```js
 let gmc = new GM_config(
 {
@@ -78,7 +81,12 @@ function onInit() {
   let val = gmc.get('val');
 }
 ```
-Finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise):
+
+</details>
+
+<details>
+  <summary><strong>Example of how to do this using a <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise"><code>Promise</code></a></strong></summary>
+
 ```js
 let gmc = new GM_config(
 {
@@ -118,6 +126,8 @@ init.then(() => {
   let val = gmc.get('val_2');
 });
 ```
+
+</details>
 
 <details>
   <summary><strong>Extra Example:</strong> break up <code>get</code> calls without a Promise</summary>
