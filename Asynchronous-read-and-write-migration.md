@@ -78,49 +78,9 @@ function onInit() {
   let val = gmc.get('val');
 }
 ```
-Finally, using a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise):
-```js
-let gmc = new GM_config(
-{
-  'id': 'ThisConfig',
-  'fields': {
-    'val_1': {
-      'label': 'Value 1',
-      'type': 'text'
-    },
-    'val_2': {
-      'label': 'Value 2',
-      'type': 'text'
-    }
-  }
-});
-
-// Promise resolves when initialization completes
-let onInit = config => new Promise(resolve => {
-  let isInit = () => setTimeout(() => 
-    config.isInit ? resolve() : isInit(), 0);
-  isInit();
-});
-
-// Generate a Promise
-let init = onInit(gmc);
-
-// Break up get() calls
-init.then(() => {
-  // initialization complete
-  // value is now available
-  let val = gmc.get('val_1');
-});
-
-init.then(() => {
-  // initialization complete
-  // value is now available
-  let val = gmc.get('val_2');
-});
-```
 
 <details>
-  <summary><strong>Extra Example:</strong> break up <code>get</code> calls without a Promise</summary>
+  <summary><strong>Extra Example:</strong> break up <code>get</code> calls</summary>
 
 ```js
 // Register multiple callbacks as a single callback function
